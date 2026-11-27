@@ -205,10 +205,45 @@
     .rssi-cell { width: 64px; text-align: right; font-weight: 500; }
     .age-cell { color: var(--muted); font-size: 12px; }
 
+    #loraPane { display: none; border-top: 1px solid var(--border); }
+    #loraPane.visible { display: flex; }
+    .lora-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lora-tx-input {
+      height: 24px;
+      padding: 0 7px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 12px;
+      width: 210px;
+    }
+    .lora-metrics {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .lora-chart-wrap {
+      padding: 8px 14px 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .lora-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    #loraCanvas { height: 120px; }
+    .lora-log-wrap { max-height: 165px; overflow-y: auto; }
+    .dir-tx { color: var(--accent); font-weight: 600; font-size: 11px; }
+    .dir-rx { color: var(--ok); font-weight: 600; font-size: 11px; }
+    .payload-cell { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; white-space: normal; word-break: break-all; }
+
     @media (max-width: 1024px) {
       main { grid-template-columns: 1fr; }
       .left-pane { border-right: none; border-bottom: 1px solid var(--border); }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .lora-metrics { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -350,6 +385,82 @@
         </div>
       </section>
     </div>
+
+    <section class="pane full" id="loraPane">
+      <div class="pane-head">
+        <div class="pane-title">LoRa Radio (Wio-SX1262)</div>
+        <div class="lora-controls">
+          <span id="loraBadge" class="head-meta">--</span>
+          <select id="loraSfSelect" onchange="if(this.value) sendCmd('LORA SF ' + this.value)" title="Spreading Factor">
+            <option value="7">SF7</option>
+            <option value="8">SF8</option>
+            <option value="9" selected>SF9</option>
+            <option value="10">SF10</option>
+            <option value="11">SF11</option>
+            <option value="12">SF12</option>
+          </select>
+          <button onclick="sendCmd('LORA PING')">Send Ping</button>
+          <button id="btnLoraBeacon" onclick="toggleLoraBeacon()">Beacon Off</button>
+          <button onclick="sendCmd('RESET_LORA_STATS')" title="Reset packet loss & history">Reset Stats</button>
+          <input id="loraTxInput" class="lora-tx-input" type="text" maxlength="160" placeholder="Custom LoRa message..." onkeydown="if(event.key==='Enter') sendLoraText()" />
+          <button onclick="sendLoraText()">Send TX</button>
+        </div>
+      </div>
+      <div class="lora-metrics">
+        <div class="metric">
+          <div class="metric-label">Frequency</div>
+          <div class="metric-value" id="lFreq">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Modulation</div>
+          <div class="metric-value" id="lMod">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Mode / Power</div>
+          <div class="metric-value" id="lMode">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Noise RSSI</div>
+          <div class="metric-value" id="lNoise">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">TX / RX Packets</div>
+          <div class="metric-value" id="lCounts">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Packet Loss</div>
+          <div class="metric-value" id="lLoss">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Last RX Link</div>
+          <div class="metric-value" id="lLastRx">--</div>
+        </div>
+      </div>
+      <div class="lora-chart-wrap">
+        <div class="lora-chart-head">
+          <span>LoRa Signal Strength &amp; SNR History (last 120 RX packets)</span>
+          <span style="display:inline-flex;gap:12px">
+            <span class="legend-item"><span class="swatch" style="background:#1d4ed8"></span>RSSI (dBm)</span>
+            <span class="legend-item"><span class="swatch" style="background:#15803d"></span>SNR (dB)</span>
+            <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>Packet Loss</span>
+          </span>
+        </div>
+        <canvas id="loraCanvas"></canvas>
+      </div>
+      <div class="lora-log-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:72px">Time</th>
+              <th style="width:48px">Dir</th>
+              <th style="width:120px">RSSI / SNR</th>
+              <th>Payload</th>
+            </tr>
+          </thead>
+          <tbody id="loraBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -442,6 +553,168 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: "env", env })
       });
+    }
+
+    async function toggleLoraBeacon() {
+      const on = Boolean(latestState?.lora?.beacon);
+      await sendCmd(on ? "LORA BEACON OFF" : "LORA BEACON ON");
+    }
+
+    async function sendLoraText() {
+      const inp = document.getElementById("loraTxInput");
+      const msg = (inp.value || "").trim();
+      if (!msg) return;
+      await sendCmd("LORA TX " + msg);
+      inp.value = "";
+    }
+
+    function drawLoraHistory(state) {
+      const canvas = document.getElementById("loraCanvas");
+      if (!canvas) return;
+      const { ctx, w, h } = sizeCanvas(canvas);
+      const pad = { l: 48, r: 42, t: 8, b: 18 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const minRssi = -130, maxRssi = 0;
+      const minSnr = -20, maxSnr = 15;
+      const yRssi = v => pad.t + ((maxRssi - Math.max(minRssi, Math.min(maxRssi, v))) / (maxRssi - minRssi)) * ph;
+      const ySnr = v => pad.t + ((maxSnr - Math.max(minSnr, Math.min(maxSnr, v))) / (maxSnr - minSnr)) * ph;
+
+      ctx.font = "10.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      for (const db of [-120, -90, -60, -30, 0]) {
+        const y = Math.round(yRssi(db)) + 0.5;
+        ctx.strokeStyle = "#eef0f4";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = "#667085";
+        ctx.textAlign = "right";
+        ctx.fillText(db + " dBm", pad.l - 6, y + 3);
+      }
+      for (const sn of [-20, 0, 15]) {
+        const y = Math.round(ySnr(sn)) + 0.5;
+        ctx.fillStyle = "#15803d";
+        ctx.textAlign = "left";
+        ctx.fillText((sn >= 0 ? "+" : "") + sn + " dB", w - pad.r + 5, y + 3);
+      }
+
+      const hist = state.lora_history || [];
+      if (!hist.length) {
+        ctx.fillStyle = "#98a2b3";
+        ctx.textAlign = "center";
+        ctx.font = "12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Waiting for LoRa RX packets", pad.l + pw / 2, pad.t + ph / 2);
+        return;
+      }
+
+      const n = hist.length;
+      const xFor = i => pad.l + (n === 1 ? pw * 0.5 : (i / (n - 1)) * pw);
+
+      // Draw red vertical drop markers where sequence gaps occurred
+      for (let i = 0; i < n; i++) {
+        if ((hist[i].gap || 0) > 0) {
+          const x = xFor(i);
+          ctx.strokeStyle = "rgba(220, 38, 38, 0.7)";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+        }
+      }
+
+      // SNR trace (green)
+      ctx.strokeStyle = "rgba(21, 128, 61, 0.75)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < n; i++) {
+        if (hist[i].snr == null) continue;
+        const x = xFor(i), y = ySnr(hist[i].snr);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // RSSI trace (blue)
+      ctx.strokeStyle = "#1d4ed8";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const x = xFor(i), y = yRssi(hist[i].rssi);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Latest point dot
+      const last = hist[n - 1];
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath();
+      ctx.arc(xFor(n - 1), yRssi(last.rssi), 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function updateLoraPanel(state) {
+      const pane = document.getElementById("loraPane");
+      const l = state.lora || {};
+      const show = Boolean(l.present || state.hello?.lora_enabled);
+      pane.classList.toggle("visible", show);
+      if (!show) return;
+
+      const badge = document.getElementById("loraBadge");
+      if (l.enabled) {
+        badge.textContent = "SX1262 Ready";
+        badge.style.color = "var(--ok)";
+      } else {
+        badge.textContent = `Init Error (${l.init_code ?? "?"})`;
+        badge.style.color = "var(--err)";
+      }
+
+      document.getElementById("lFreq").textContent = l.freq_mhz != null ? `${Number(l.freq_mhz).toFixed(2)} MHz` : "--";
+      document.getElementById("lMod").textContent = (l.sf != null && l.bw_khz != null) ? `SF${l.sf} · ${l.bw_khz} kHz · CR4/${l.cr ?? 7}` : "--";
+      document.getElementById("lMode").textContent = `${(l.mode || "--").toUpperCase()} · ${l.power_dbm ?? "--"} dBm`;
+      document.getElementById("lNoise").textContent = l.inst_rssi_dbm != null ? `${Number(l.inst_rssi_dbm).toFixed(1)} dBm` : "--";
+      document.getElementById("lCounts").textContent = `${l.tx_count ?? 0} TX / ${l.rx_count ?? 0} RX${l.rx_errors ? ` (${l.rx_errors} err)` : ""}`;
+      const lk = state.lora_link || {};
+      const lossEl = document.getElementById("lLoss");
+      const lostCnt = lk.lost ?? 0;
+      const lossPct = lk.loss_pct ?? 0.0;
+      const crcCnt = lk.crc_err ?? 0;
+      lossEl.textContent = `${lostCnt} lost · ${Number(lossPct).toFixed(1)}%${crcCnt ? ` · ${crcCnt} CRC` : ""}`;
+      lossEl.style.color = lossPct >= 20 ? "var(--err)" : (lossPct >= 5 || lostCnt > 0 ? "var(--warn)" : "var(--ok)");
+      document.getElementById("lLastRx").textContent =
+        (l.last_rx_rssi != null && l.last_rx_snr != null)
+          ? `${Number(l.last_rx_rssi).toFixed(1)} dBm · SNR ${Number(l.last_rx_snr).toFixed(1)} dB`
+          : "No RX yet";
+
+      drawLoraHistory(state);
+
+      const btnB = document.getElementById("btnLoraBeacon");
+      btnB.classList.toggle("active", Boolean(l.beacon));
+      btnB.textContent = l.beacon ? "Beacon On (5s)" : "Beacon Off";
+
+      const sfSel = document.getElementById("loraSfSelect");
+      if (l.sf != null && document.activeElement !== sfSel) {
+        sfSel.value = String(l.sf);
+      }
+
+      const pkts = state.lora_packets || [];
+      const tbody = document.getElementById("loraBody");
+      tbody.innerHTML = "";
+      if (!pkts.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--subtle);text-align:center;padding:12px">Listening on ${l.freq_mhz != null ? Number(l.freq_mhz).toFixed(2) : "868.10"} MHz — click Send Ping or transmit from another node</td></tr>`;
+      } else {
+        for (const p of pkts.slice(0, 25)) {
+          const tr = document.createElement("tr");
+          const dt = p.at ? new Date(p.at * 1000).toTimeString().slice(0, 8) : "--";
+          const isRx = p.dir === "rx";
+          const link = isRx && p.rssi != null ? `${Number(p.rssi).toFixed(1)} dBm / ${Number(p.snr ?? 0).toFixed(1)} dB` : `${p.len ?? 0} B`;
+          tr.innerHTML = `
+            <td class="age-cell">${dt}</td>
+            <td><span class="${isRx ? "dir-rx" : "dir-tx"}">${(p.dir || "").toUpperCase()}</span></td>
+            <td>${esc(link)}</td>
+            <td class="payload-cell">${esc(p.text || "")}</td>`;
+          tbody.appendChild(tr);
+        }
+      }
     }
 
     function sizeCanvas(canvas) {
@@ -599,7 +872,9 @@
         ctx.fillStyle = "#98a2b3";
         ctx.textAlign = "center";
         ctx.font = "12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-        ctx.fillText("Waiting for satellite signals", pad.l + pw / 2, pad.t + ph / 2);
+        const vis = state.gnss?.sats_visible || 0;
+        const msg = vis > 0 ? `${vis} satellites visible · waiting for SNR bars` : "Waiting for satellite signals";
+        ctx.fillText(msg, pad.l + pw / 2, pad.t + ph / 2);
         return;
       }
 
@@ -773,6 +1048,7 @@
 
       drawSpectrum(state);
       drawSats(state);
+      updateLoraPanel(state);
     }
 
     const specCanvas = document.getElementById("specCanvas");

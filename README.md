@@ -3,7 +3,8 @@
 Search-and-rescue drone payload prototype using a **Seeed Studio XIAO ESP32-S3** (external 2.4 GHz antenna) and a **Waveshare LC76G GNSS** module.
 
 ## Contents
-- [`ESP32-S3-no-LoRa/testing/`](ESP32-S3-no-LoRa/testing/) — Bench test firmware (passive 2.4 GHz Wi-Fi + CSI + BLE + GNSS NMEA), wiring diagram, USB console logger, and local web monitor.
+- [`ESP32-S3-no-LoRa/testing/`](ESP32-S3-no-LoRa/testing/) — Bench test firmware (passive 2.4 GHz Wi-Fi + CSI + BLE + GNSS NMEA), wiring diagram, shared USB console logger, and local web monitor.
+- [`ESP32-S3-LoRa/testing/`](ESP32-S3-LoRa/testing/) — 2-board **Seeed XIAO ESP32-S3 + Wio-SX1262** LoRa Drone & Ground Receiver firmware (`868.1 MHz` full `G`/`S`/`W`/`B` telemetry streaming into the shared web monitor with packet-loss tracking and RSSI/SNR plot).
 - [`Reviewed_2026-10-31_R2/`](Reviewed_2026-10-31_R2/) — Latest reviewed KiCad schematics (unrouted placement drafts, not ready to fabricate).
 - [`SAR_XIAO_Carrier_Wired/`](SAR_XIAO_Carrier_Wired/) — Readable wired XIAO carrier schematic.
 

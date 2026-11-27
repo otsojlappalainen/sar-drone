@@ -25,8 +25,14 @@ from serial.tools import list_ports
 ROOT = Path(__file__).resolve().parent
 LOGS_DIR = ROOT / "logs"
 ALLOWED_CMD = re.compile(
-    r"(?:HOP|PAUSE|RESUME|STATUS|NMEA (?:ON|OFF)|CH (?:[1-9]|1[0-3])|DWELL (?:[5-9][0-9]|[1-4][0-9]{2}|500)|BAUD (?:9600|38400|57600|115200|230400))\Z"
+    r"(?:"
+    r"HOP|PAUSE|RESUME|STATUS|NMEA (?:ON|OFF)|CH (?:[1-9]|1[0-3])|"
+    r"DWELL (?:[5-9][0-9]|[1-4][0-9]{2}|500)|"
+    r"BAUD (?:9600|38400|57600|115200|230400)|"
+    r"LORA (?:PING|BEACON (?:ON|OFF)|STREAM (?:ON|OFF)|MODE (?:RX|IDLE)|SF (?:[7-9]|1[0-2])|PWR (?:[2-9]|1[0-9]|2[0-2])|FREQ \d{3}(?:\.\d{1,3})?)"
+    r")\Z"
 )
+ALLOWED_LORA_TX = re.compile(r"LORA TX [\x20-\x7E]{1,180}\Z")
 SPEC_MIN_MHZ = 2400
 SPEC_MAX_MHZ = 2484
 SPEC_BINS = SPEC_MAX_MHZ - SPEC_MIN_MHZ + 1
@@ -87,7 +93,7 @@ ENV_PATH_LOSS: dict[str, tuple[float, float]] = {
 def detect_esp32_port() -> str | None:
     ports = list(list_ports.comports())
     for p in ports:
-        if p.vid == 0x303A:
+        if p.vid in (0x303A, 0x2886):
             return p.device
     for p in ports:
         desc = f"{p.description or ''} {p.manufacturer or ''}".lower()
@@ -563,6 +569,18 @@ class TestBenchState:
         self.hello: dict = {}
         self.gnss: dict = {}
         self.rf: dict = {}
+        self.lora: dict = {}
+        self.lora_packets: list[dict] = []
+        self.lora_history: list[dict] = []
+        self.lora_link: dict = {
+            "node": None,
+            "last_seq": None,
+            "rx_seq_ok": 0,
+            "lost": 0,
+            "crc_err_base": None,
+            "crc_err": 0,
+            "loss_pct": 0.0,
+        }
         self.peak_bins: list[float | None] = [None] * SPEC_BINS
         self.track: list[list[float]] = []
         self.nmea_lines: list[dict] = []
@@ -583,6 +601,21 @@ class TestBenchState:
     def clear_track(self):
         with self.lock:
             self.track.clear()
+
+    def reset_lora_stats(self):
+        with self.lock:
+            self.lora_history.clear()
+            self.lora_packets.clear()
+            crc_now = int(self.lora.get("rx_errors") or 0)
+            self.lora_link = {
+                "node": None,
+                "last_seq": None,
+                "rx_seq_ok": 0,
+                "lost": 0,
+                "crc_err_base": crc_now,
+                "crc_err": 0,
+                "loss_pct": 0.0,
+            }
 
     def _feed_localizer(self, updated_sources: list[dict], now: float):
         if self.localizer.mode == "off":
@@ -620,8 +653,12 @@ class TestBenchState:
                     self.nmea_lines.append({"at": now, "raw": raw})
                     self.nmea_lines = self.nmea_lines[-80:]
             elif kind == "rf":
+                prev_bins = self.rf.get("bins_dbm")
                 self.rf = record.copy()
                 bins = record.get("bins_dbm") or []
+                if not bins and prev_bins:
+                    self.rf["bins_dbm"] = prev_bins
+                    bins = prev_bins
                 for i in range(min(len(bins), SPEC_BINS)):
                     val = bins[i]
                     if val is not None:
@@ -635,6 +672,49 @@ class TestBenchState:
             elif kind == "ble":
                 updated = self.tracker.ingest_batch(record.get("list") or [], "ble", now)
                 self._feed_localizer(updated, now)
+            elif kind == "lora":
+                self.lora = record.copy()
+                crc_now = int(record.get("rx_errors") or 0)
+                if self.lora_link["crc_err_base"] is None:
+                    self.lora_link["crc_err_base"] = crc_now
+                self.lora_link["crc_err"] = max(0, crc_now - self.lora_link["crc_err_base"])
+                total_exp = self.lora_link["rx_seq_ok"] + self.lora_link["lost"]
+                if total_exp > 0:
+                    self.lora_link["loss_pct"] = round(100.0 * self.lora_link["lost"] / total_exp, 1)
+            elif kind == "lora_pkt":
+                pkt = record.copy()
+                pkt["at"] = now
+                self.lora_packets.append(pkt)
+                self.lora_packets = self.lora_packets[-50:]
+                if pkt.get("dir") == "rx":
+                    gap = 0
+                    text = str(pkt.get("text") or "")
+                    parts = text.split("|", 3)
+                    if len(parts) >= 3 and parts[0] in ("G", "S", "W", "B") and parts[2].isdigit():
+                        node = parts[1]
+                        seq = int(parts[2])
+                        lk = self.lora_link
+                        if lk["node"] != node or lk["last_seq"] is None or seq < lk["last_seq"]:
+                            # New node or drone rebooted: start fresh sequence window
+                            lk["node"] = node
+                            lk["last_seq"] = seq
+                            lk["rx_seq_ok"] += 1
+                        elif seq > lk["last_seq"]:
+                            gap = seq - lk["last_seq"] - 1
+                            if gap <= 100:
+                                lk["lost"] += gap
+                            lk["last_seq"] = seq
+                            lk["rx_seq_ok"] += 1
+                        total_exp = lk["rx_seq_ok"] + lk["lost"]
+                        lk["loss_pct"] = round(100.0 * lk["lost"] / max(1, total_exp), 1)
+                    if pkt.get("rssi") is not None:
+                        self.lora_history.append({
+                            "at": round(now, 2),
+                            "rssi": float(pkt["rssi"]),
+                            "snr": float(pkt["snr"]) if pkt.get("snr") is not None else None,
+                            "gap": gap,
+                        })
+                        self.lora_history = self.lora_history[-120:]
             elif kind == "error":
                 self.add_message(str(record.get("message", "ESP32 error")))
 
@@ -650,6 +730,34 @@ class TestBenchState:
                     counts[cat] += 1
                 if s["mac_count"] > 1:
                     rotations += s["mac_count"] - 1
+            rf_out = self.rf.copy()
+            # When receiving via LoRa (no raw 85-bin array), synthesize spectrum from active Wi-Fi sources
+            if not (rf_out.get("bins_dbm")):
+                noise = float(rf_out.get("noise_floor_dbm") or -95.0)
+                synth: list[float] = [noise] * SPEC_BINS
+                has_wifi = False
+                for s in sources:
+                    if s["proto"] != "wifi" or not s.get("ch"):
+                        continue
+                    has_wifi = True
+                    center = 2407 + 5 * int(s["ch"])
+                    rssi = float(s["rssi"])
+                    for df in range(-10, 11):
+                        f = center + df
+                        if SPEC_MIN_MHZ <= f <= SPEC_MAX_MHZ:
+                            adf = abs(df)
+                            rolloff = (0.25 * adf) if adf <= 7 else (1.75 + 4.0 * (adf - 7))
+                            val = rssi - rolloff
+                            idx = f - SPEC_MIN_MHZ
+                            if val > synth[idx]:
+                                synth[idx] = round(val, 1)
+                if has_wifi:
+                    rf_out["bins_dbm"] = synth
+                    for i, v in enumerate(synth):
+                        cur = self.peak_bins[i]
+                        if cur is None or v > cur:
+                            self.peak_bins[i] = round(v, 1)
+
             return {
                 "app": "esp32s3-gnss-rf-ble-tracker",
                 "port": self.port,
@@ -662,7 +770,11 @@ class TestBenchState:
                 "spec_max_mhz": SPEC_MAX_MHZ,
                 "hello": self.hello.copy(),
                 "gnss": self.gnss.copy(),
-                "rf": self.rf.copy(),
+                "rf": rf_out,
+                "lora": self.lora.copy(),
+                "lora_link": self.lora_link.copy(),
+                "lora_history": list(self.lora_history),
+                "lora_packets": list(reversed(self.lora_packets)),
                 "peak_bins_dbm": list(self.peak_bins),
                 "sources": sources,
                 "counts": counts,
@@ -766,10 +878,19 @@ def console_printer(state: TestBenchState, stop_event: threading.Event, quiet: b
         else:
             g_str = f"NO-FIX sats={g.get('sats_visible', 0)}"
 
+        l = snap.get("lora") or {}
+        lora_str = ""
+        if l.get("present"):
+            if l.get("enabled"):
+                rssi_s = f"{l['inst_rssi_dbm']:.0f}dBm" if l.get("inst_rssi_dbm") is not None else "--"
+                lora_str = f" | LoRa {l.get('freq_mhz')}MHz SF{l.get('sf')} {str(l.get('mode', '')).upper()} noise={rssi_s} tx={l.get('tx_count', 0)} rx={l.get('rx_count', 0)}"
+            else:
+                lora_str = f" | LoRa ERR({l.get('init_code')})"
+
         print(
             f"[{ts}] GNSS: {g_str} | "
             f"Routers={c['router']} Clients={c['client']} Probes={c['probe']} BLE={c['ble']} "
-            f"(linked_rotations={snap['mac_rotations_linked']})"
+            f"(linked_rotations={snap['mac_rotations_linked']}){lora_str}"
         )
 
 
@@ -815,7 +936,8 @@ def make_handler(state: TestBenchState, cmd_queue: queue.Queue[str]):
                 return
 
             if path == "/api/command":
-                cmd = str(data.get("command", "")).strip().upper()
+                raw_cmd = str(data.get("command", "")).strip()
+                cmd = raw_cmd.upper()
                 if cmd == "RESET_PEAK":
                     state.reset_peak_hold()
                     self._send_json(200, {"ok": True})
@@ -823,6 +945,18 @@ def make_handler(state: TestBenchState, cmd_queue: queue.Queue[str]):
                 if cmd == "CLEAR_TRACK":
                     state.clear_track()
                     self._send_json(200, {"ok": True})
+                    return
+                if cmd == "RESET_LORA_STATS":
+                    state.reset_lora_stats()
+                    self._send_json(200, {"ok": True})
+                    return
+                if cmd.startswith("LORA TX "):
+                    tx_cmd = "LORA TX " + raw_cmd[8:]
+                    if not ALLOWED_LORA_TX.match(tx_cmd):
+                        self._send_json(400, {"error": f"Invalid LORA TX payload"})
+                        return
+                    cmd_queue.put(tx_cmd)
+                    self._send_json(200, {"ok": True, "queued": tx_cmd})
                     return
                 if not ALLOWED_CMD.match(cmd):
                     self._send_json(400, {"error": f"Disallowed command: {cmd}"})
