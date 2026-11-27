@@ -1,0 +1,4 @@
+UNROUTED placement study P2. Pad nets assigned from R2 schematic.
+No tracks, vias, or copper zones. Outline and positions remain provisional.
+Fresh KiCad re-load results are in Board_net_check.json.
+No fabrication release, Gerbers, or routed-layout verification.

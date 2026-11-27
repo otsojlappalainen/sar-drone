@@ -1,0 +1,21 @@
+Reference,Footprint,Unique pin/pad numbers,Check
+U1,SAR_Carrier:XIAO-ESP32-S3-DIP,1 10 11 12 13 14 2 3 4 5 6 7 8 9,PASS
+J2,SAR_Carrier:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1 2 3 4,PASS
+J1,SAR_Carrier:microSD_HC_Hirose_DM3AT-SF-PEJM5,1 10 2 3 4 5 6 7 8 9 SH,PASS
+R3,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+R1,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+R2,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+R5,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+R4,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+C1,SAR_Carrier:C_0603_1608Metric,1 2,PASS
+C2,SAR_Carrier:C_0603_1608Metric,1 2,PASS
+U2,SAR_Carrier:Bosch_LGA-14_3x2.5mm_P0.5mm,1 10 11 12 13 14 2 3 4 5 6 7 8 9,PASS
+C3,SAR_Carrier:C_0603_1608Metric,1 2,PASS
+C4,SAR_Carrier:C_0603_1608Metric,1 2,PASS
+U3,SAR_Carrier:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering,1 2 3 4 5 6 7 8,PASS
+C5,SAR_Carrier:C_0603_1608Metric,1 2,PASS
+C6,SAR_Carrier:C_0603_1608Metric,1 2,PASS
+R6,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+R7,SAR_Carrier:R_0603_1608Metric,1 2,PASS
+J3,SAR_Carrier:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm,1 2,PASS
+J4,SAR_Carrier:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm,1 2,PASS

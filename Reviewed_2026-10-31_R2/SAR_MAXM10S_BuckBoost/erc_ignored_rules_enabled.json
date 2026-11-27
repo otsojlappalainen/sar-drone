@@ -1,0 +1,151 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-31T20:28:48",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/95948720-ef74-44a7-8f8e-df04478a33b8",
+            "violations": [
+                {
+                    "description": "Four items connected at 609600, 1333500",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR109 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 133.35
+                            },
+                            "uuid": "8915855c-6560-4ee6-bf85-250f284767c0"
+                        },
+                        {
+                            "description": "Symbol #FLG108 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 133.35
+                            },
+                            "uuid": "5746f772-5fe0-4366-8880-b2f355e521b1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 1803400, 2349500",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR102 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 180.34,
+                                "y": 234.95
+                            },
+                            "uuid": "f9e7faf4-4a44-4ced-9b38-4a8df6b50f36"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 7,62 mm",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 234.95
+                            },
+                            "uuid": "4130c0eb-b71b-4711-bda0-3fd0faf0b6b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Assigned footprint (pinheader_1x02_p2.54mm_vertical) doesn't match footprint filters (Jumper* TestPoint*2Pads* TestPoint*Bridge*)",
+                    "items": [
+                        {
+                            "description": "Symbol JP2 [Jumper_2_Open]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 187.96
+                            },
+                            "uuid": "d12de734-b1d9-4b0b-a1d9-27295336f1fa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint () doesn't match footprint filters (R_* RV_*)",
+                    "items": [
+                        {
+                            "description": "Symbol RT1 [Thermistor_NTC]",
+                            "pos": {
+                                "x": 55.88,
+                                "y": 236.22
+                            },
+                            "uuid": "a616e2ce-03d2-4d17-8bb1-108f0cc2385a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (pinheader_1x02_p2.54mm_vertical) doesn't match footprint filters (Jumper* TestPoint*2Pads* TestPoint*Bridge*)",
+                    "items": [
+                        {
+                            "description": "Symbol JP1 [Jumper_2_Open]",
+                            "pos": {
+                                "x": 238.76,
+                                "y": 104.14
+                            },
+                            "uuid": "e86b3498-abbc-411a-9fbd-3c176371cb19"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (bourns_srp4020ta) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)",
+                    "items": [
+                        {
+                            "description": "Symbol L1 [L]",
+                            "pos": {
+                                "x": 299.72,
+                                "y": 25.4
+                            },
+                            "uuid": "df201da4-40c8-4db8-bb9b-0bfa9d4b557c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (texas_dpy0002a_0.6x1mm_p0.65mm) doesn't match footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+                    "items": [
+                        {
+                            "description": "Symbol D3 [D_TVS]",
+                            "pos": {
+                                "x": 284.48,
+                                "y": 162.56
+                            },
+                            "uuid": "7908fe6b-05d9-4f41-a1d1-44334efe63ef"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                }
+            ]
+        },
+        {
+            "path": "/Power / battery monitor/",
+            "uuid_path": "/95948720-ef74-44a7-8f8e-df04478a33b8/39bc3e13-9b09-4ddc-a962-907430ace55e",
+            "violations": []
+        },
+        {
+            "path": "/GNSS / MAX-M10S/",
+            "uuid_path": "/95948720-ef74-44a7-8f8e-df04478a33b8/16e809a5-f49a-476f-a10b-9a3bd1cf17f1",
+            "violations": []
+        }
+    ],
+    "source": "SAR_MAXM10S_BuckBoost.kicad_sch"
+}

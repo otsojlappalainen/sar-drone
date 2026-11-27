@@ -1,0 +1,55 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-31T20:28:53",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/fa1d04c9-7ea4-4bbb-a521-e698d11ad0ee",
+            "violations": [
+                {
+                    "description": "Assigned footprint (jst_ph_b2b-ph-k_1x02_p2.00mm_vertical) doesn't match footprint filters (Connector*:*_1x??_*)",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [BAT2]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 213.36
+                            },
+                            "uuid": "436cbfc1-12eb-418f-9fff-3864c07f4010"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (solderwire-0.25sqmm_1x02_p4.2mm_d0.65mm_od1.7mm) doesn't match footprint filters (Connector*:*_1x??_*)",
+                    "items": [
+                        {
+                            "description": "Symbol J5 [BAT2]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 213.36
+                            },
+                            "uuid": "9438992b-b224-4aea-9457-36d1d77d30ec"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                }
+            ]
+        },
+        {
+            "path": "/GNSS / SAM-M10Q/",
+            "uuid_path": "/fa1d04c9-7ea4-4bbb-a521-e698d11ad0ee/813c1c9f-91de-4849-b62f-c6489e1492f0",
+            "violations": []
+        }
+    ],
+    "source": "SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"
+}

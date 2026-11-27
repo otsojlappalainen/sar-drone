@@ -1,0 +1,46 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-31T20:43:49",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0d14a575-fb06-4e91-87f0-51ac6450b275",
+            "violations": []
+        },
+        {
+            "path": "/Power / battery monitor/",
+            "uuid_path": "/0d14a575-fb06-4e91-87f0-51ac6450b275/e06bd53e-4024-47c2-822f-235cad49ad5a",
+            "violations": []
+        },
+        {
+            "path": "/GNSS / SAM-M10Q/",
+            "uuid_path": "/0d14a575-fb06-4e91-87f0-51ac6450b275/b6d1ddae-8f87-4174-9100-d20b29fe9eaf",
+            "violations": []
+        }
+    ],
+    "source": "SAR_SAMM10Q_BuckBoost.kicad_sch"
+}

@@ -1,0 +1,9 @@
+Item,Quantity,Part or requirement,Notes
+GNSS breakout,1,SparkFun GPS-18037 MAX-M10S,External UART breakout; not a bare MAX-M10S mounted on the carrier
+GNSS antenna,1,Active SMA GNSS antenna compatible with breakout supply,Exact model and cable length TBD
+ESP32 antenna,1,XIAO-compatible 2.4 GHz U.FL antenna,Use the XIAO supplied antenna if appropriate
+Battery,1,Protected 1S LiPo 3.7 V nominal 4.2 V max,Capacity and discharge rating TBD; assess charging compatibility
+microSD card,1,3.3 V microSD card,Choose and test write-current peaks and logging reliability
+GNSS cable,1,4-way JST PH mating housing and crimped leads,Carrier custom order; connect to SparkFun pads by signal labels
+Battery wires,1 set,Short insulated wires for J3 and J4,Wire diameter must match selected solder-wire footprints; final gauge TBD
+XIAO headers,2,1x7 2.54 mm pin headers,For selected XIAO DIP footprint; socket option requires a different mechanical review

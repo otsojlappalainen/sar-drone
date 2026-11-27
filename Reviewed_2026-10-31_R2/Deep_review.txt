@@ -1,0 +1,164 @@
+DEEP DESIGN REVIEW - 31 OCTOBER 2026
+Reviewed R2 schematics; PCB placement P2 is UNROUTED
+
+RESULT
+The component-level wiring is more thoroughly checked and four changes have
+been made in separate R2 copies. This is a desk review, not a fabrication or
+flight release. USB-only startup, self-powered USB handling, GNSS supply
+timing, charging and RF coexistence remain open. Those are material issues;
+I have not forced an unverified power or RF redesign to make them disappear.
+
+Projects reviewed:
+  SAR_MAXM10S_BuckBoost: custom ESP32, passive remote GNSS antenna.
+  SAR_SAMM10Q_BuckBoost: custom ESP32, GNSS integrated patch antenna.
+  SAR_XIAO_SAMM10Q_Hybrid: standard XIAO with bare GNSS and microSD.
+These are the latest minimal logger alternatives. Earlier BMI270/BME280 and
+LDO projects remain preserved; they are not covered by this R2 audit.
+No LoRa or cellular modem/SIM interface has been added. Storage is microSD.
+
+CORRECTIONS
+1. Custom USB protection U2: USBLC6-2SC6 -> TPD2EUSB30ADRTR.
+   The previous upper steering diode could feed VBUS when a battery-powered
+   USB data pull-up remained active. A bounded DC topology model predicted
+   1.06 to 2.77V on VBUS for assumed loads of 1k to 385k. These are not actual
+   board measurements; charger input leakage and ESP behavior were not
+   modeled. The replacement has no VBUS pin and removes that specific path.
+   It does not supply USB VBUS detection or a dedicated VBUS surge clamp.
+2. Charger labels: BQ_EN1 and BQ_EN2 replace USB_500 and USB_SUSPEND.
+   EN1/EN2: 00 USB100, 10 USB500, 11 standby, 01 adapter ILIM.
+   GPIO15 alone does not guarantee standby. Firmware must sequence both
+   outputs and honor the host's permitted current, including suspend.
+3. R13 ISET: 8.87k -> 8.66k, 1%.
+   The old upper tolerance was 8.9587k, above the recommended 8.9k limit.
+   The new upper tolerance is 8.7466k. Its nominal charge current is about
+   103mA; factor/resistor limits give about 91..114mA before temperature drift.
+4. C12 BAT capacitor: 4.7uF 0805 -> 22uF 1206, 16V X5R.
+   This adds derating margin. The prior value matched the nominal reference;
+   I have not established that it would fail. Effective capacitance, not
+   the printed capacitance alone, still needs checking.
+
+CHECKS ACTUALLY COMPLETED
+Configured KiCad ERC: zero violations in all three projects.
+With every ignored rule category enabled: MAX 7 warnings, SAM 6, hybrid 2.
+These are footprint filter-name warnings and four-way drawing junctions.
+No additional electrical error was reported. Local footprint aliases need
+not match stock library filter strings; pad sets are verified separately.
+
+127 additional circuit-rule rows passed against exported KiCad nets.
+Physical manufacturer pin review was re-evaluated against the revised
+exports: MAX 109 pins, SAM 111, hybrid 45. No pin was left floating without
+an explicit NC. Full intended net memberships match the exported netlists.
+That manifest check proves consistency with the intended design, not that
+the intention is correct; manufacturer function rules are a separate check.
+
+Fresh native PCB reloads confirm 248 / 245 / 90 numbered pads respectively
+carry the schematic nets. All three files have zero tracks and no zones.
+The eight exported schematic pages and three placement previews were
+visually inspected. No claim of routed connection verification is made.
+
+PCB DRC still has 153 / 154 / 47 unrouted connections. Custom boards also
+have USB hole/edge-clearance errors and twelve small thermal-hole drills
+outside the provisional 0.3mm factory rule. Silkscreen/text cleanup remains.
+There are no reported shorting, copper-clearance, courtyard-overlap or
+solder-mask-bridge violations in these provisional placements. That limited
+result does not establish adequate converter loops, RF/USB impedance,
+return currents, ground planes, thermal copper or antenna performance.
+In particular, the SAM custom draft's ESD placement and converter loop
+geometry need refinement against the manufacturer layout before routing.
+
+IMPORTANT OPEN RESULTS
+- Battery-free USB boot: the charger starts at at most 100mA input. An
+  optimistic 4.4V power-path output and 90% converter yield about 120mA at
+  3.31V, before other loads and startup losses. GNSS inrush can reach 100mA.
+  Reset RC may stagger loads, but this is not proof of successful boot.
+  The question whether USB-only boot is required remains unanswered.
+- Self-powered USB-OTG: no custom-board VBUS sensing circuit is drawn.
+  Espressif requires sensing for this mode. A casual 5V-to-GPIO connection
+  is invalid; sensing must also work safely with the 3.3V rail off. Native
+  USB Serial/JTAG has separate boot behavior and still needs testing.
+- GNSS supply ramp: MAX and SAM specify 25..35000us/V at V_IO as an absolute
+  limit. A full linear 3.31V ramp corresponds to about 83us..116ms, but
+  local slope and the datasheet's measurement definition govern. TPS soft
+  start and the XIAO regulator are not a measured guarantee of compliance.
+- Voltage tolerance: nominal 3.3108V. A deliberately conservative PWM DC
+  calculation with reference/resistor tolerance, independent resistor
+  temperature coefficients and feedback bias gives 3.135..3.491V. This
+  leaves roughly 0.109V above the upper DC corner before the 3.6V limit.
+  It excludes PFM ripple, source handover and load-release overshoot.
+- RF coexistence: MAX puts its LNA ahead of the main SAW filter. Its manual
+  gives a typical -18dBm blocking point at 2440MHz in low-gain mode, measured
+  at room temperature with a 10MHz 64QAM signal. Illustrative 20dBm WiFi TX
+  implies 38dB isolation to that test point, or 44dB with an added 6dB margin.
+  This is an inference, not a universal WiFi threshold or proof that either
+  antenna choice works on the drone. Measure performance in the assembly;
+  an external filter before MAX may be necessary. SAM's integrated antenna
+  simplifies RF construction but still requires ground area and testing.
+- Battery/charging: exact pack, connector polarity, safe pulse current,
+  temperature window and charger timer remain unspecified. Custom JP2 is
+  OPEN/DNP, so charging stays disabled. A generic LiPo label is sufficient
+  for the drawing, not for charging qualification. MAX17048 is not battery
+  protection, and firmware cannot physically turn off the hard-shunted
+  regulator enable. An actual protected pack remains required.
+- Hybrid: identify the purchased XIAO revision. The public schematic has
+  inconsistent file/title revision labels; its shared 600mA annotation is
+  not 600mA spare output for peripherals. Charger current and low-battery
+  regulation must be measured. J5 represents wires to actual underside BAT
+  pads, not invented battery contacts on the fourteen-pin header.
+- Capacitors: effective converter input must be at least 4uF and output
+  at least 7uF. Under separate nominal tolerance/temperature allowances,
+  input and output bias retention would need to exceed about 26% and 23%.
+  These are allowance calculations, not guaranteed combined derating.
+
+SIMULATION LIMITS
+Six simple DC cases ran successfully in KiCad's ngspice using the published
+ST diode parameters and default unspecified diode parameters at 27C. They
+establish the possible data-to-VBUS path under the stated assumptions.
+No complete USB, charging, converter, RF or whole-board simulation passed.
+TI's original TPS63802 PSpice model was attempted without modification but
+the local simulator rejected a nested model reference. No waveform was
+produced. Its log is retained; it is not counted as verification.
+
+NEXT GATES
+First settle USB-only boot and USB firmware requirements, select an actual
+battery, and resolve the associated circuitry. Then complete a manufacturer-
+guided routed layout, factory/assembly review and full DRC. Build a small
+prototype batch and follow Bench_test_plan.csv before relying on the logger.
+The hybrid remains a useful lower-complexity prototype path; it does not
+remove the GNSS, battery, current-budget or interference measurements.
+
+FILES
+Review_findings.csv: individual fixed/open items and actions.
+Independent_circuit_rules.csv: 127 checks on actual exported connections.
+Calculations.csv: 23 bounded estimates with assumptions.
+Bench_test_plan.csv: 15 bring-up/qualification checks and acceptance targets.
+Each project: native KiCad files, PDF, previews, BOM, procurement, ERC/DRC.
+R1_source_hashes.json and Earlier_design_preservation.json: original files
+unchanged. No computer/GUI control or ordering was performed for this audit.
+
+PRIMARY REFERENCES
+TI BQ24074 SLUS810N, EN modes, resistor limits and charge equations:
+https://www.ti.com/lit/ds/symlink/bq24074.pdf
+TI TPS63802 SLVSEU9D, pin table, feedback/current/capacitance/layout:
+https://www.ti.com/lit/ds/symlink/tps63802.pdf
+TI USB protection SLVSAC2G, TPD2EUSB30A pins and voltage ratings:
+https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf
+ST USBLC6-2 DS4260 Rev7, diode topology and model, figures15/16:
+https://www.st.com/resource/en/datasheet/usblc6-2.pdf
+u-blox MAX-M10S UBX-20035208 R08, supply/pins/ramp:
+https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+u-blox MAX-M10S integration UBX-20053088 R05, table43 blocking conditions:
+https://content.u-blox.com/sites/default/files/MAX-M10S_IntegrationManual_UBX-20053088.pdf
+u-blox SAM-M10Q UBX-22013293 R05, pins/supply/ramp:
+https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+u-blox SAM-M10Q integration, antenna and land-pattern guidance:
+https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_IntegrationManual_UBX-22020019.pdf
+Espressif module pinout and temperature suffix:
+https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+Espressif self-powered USB handling:
+https://docs.espressif.com/projects/esp-iot-solution/en/latest/usb/usb_overview/usb_device_self_power.html
+Analog Devices MAX17048, CELL connection and independent digital I/O:
+https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf
+Seeed XIAO resources and revision-dependent schematic:
+https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+TDK capacitor characterization, typical curves are not worst-case guarantees:
+https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c3216x5r1c226m160ab.pdf

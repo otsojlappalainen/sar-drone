@@ -1,0 +1,8 @@
+{
+  "rule_rows": 127,
+  "failed_rows": 0,
+  "calculation_rows": 23,
+  "PWM_DC_lower_bound_V": 3.1353949254379407,
+  "PWM_DC_upper_bound_V": 3.49108410687065,
+  "original_source_files_unchanged": 20
+}

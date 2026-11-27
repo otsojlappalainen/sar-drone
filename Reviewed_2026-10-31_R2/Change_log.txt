@@ -1,0 +1,15 @@
+R2 audit corrections, 31 October 2026
+
+Custom MAX and SAM variants:
+- U2 USBLC6-2SC6 replaced by TPD2EUSB30ADRTR: no external VBUS pin.
+- USB data path drawn continuously; ESD device shown as a shunt.
+- Charger controls renamed BQ_EN1 and BQ_EN2, complete truth table shown.
+- R13 ISET: 8.87k -> 8.66k 1%, within 8.9k limit including tolerance.
+- C12 BAT bypass: 4.7uF 0805 -> 22uF 1206, more derating margin.
+
+All variants:
+- GNSS supply-rise and interference verification notes added.
+- R1 source projects preserved, full-file SHA256 manifest included.
+
+No claim of validated USB-only startup, qualified charging, routed PCB,
+RF coexistence, or successful converter transient simulation is made.

@@ -1,0 +1,128 @@
+﻿Project,Rule,Result,Evidence,Primary_source
+SAR_MAXM10S_BuckBoost,All physical manufacturer pin checks re-evaluated,PASS_DESK,109 actual exported pins checked; initial physical-function review retained,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf ; https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+SAR_MAXM10S_BuckBoost,microSD SPI physical pin functions,PASS_DESK,J3.1=SD_DAT2; J3.2=SD_CS; J3.3=SD_MOSI; J3.4=+3V3; J3.5=SD_SCK; J3.6=GND; J3.7=SD_MISO; J3.8=SD_DAT1; J3.9=NC; J3.10=NC; J3.SH=GND,https://www.hirose.com/product/p/CL0609-0031-0-00
+SAR_MAXM10S_BuckBoost,R101 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R101 endpoints,PASS_DESK,R101.1=+3V3; R101.2=SD_MOSI,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R102 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R102 endpoints,PASS_DESK,R102.1=+3V3; R102.2=SD_MISO,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R103 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R103 endpoints,PASS_DESK,R103.1=+3V3; R103.2=SD_CS,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R104 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R104 endpoints,PASS_DESK,R104.1=SD_DAT1; R104.2=+3V3,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R105 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,R105 endpoints,PASS_DESK,R105.1=SD_DAT2; R105.2=+3V3,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,No clock pull-up fitted,PASS_DESK,"['J3.5', 'U1.7']",https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_MAXM10S_BuckBoost,GNSS common VCC/VIO; backup and voltage-select states,PASS_DESK,U5.8=GNSS_3V3; U5.7=GNSS_3V3; U5.15=NC; U5.6=NC,https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+SAR_MAXM10S_BuckBoost,GNSS UART direction,PASS_DESK,U5.2=GNSS_TO_MCU_PIN; R30.2=GNSS_TO_MCU_PIN; R30.1=GNSS_TO_MCU; U5.3=MCU_TO_GNSS_PIN; R31.2=MCU_TO_GNSS_PIN; R31.1=MCU_TO_GNSS,https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+SAR_MAXM10S_BuckBoost,GNSS filtered supply and bypass capacitors,PASS_DESK,FB1.1=+3V3; FB1.2=GNSS_3V3; C30.1=GNSS_3V3; C30.2=GND; C31.1=GNSS_3V3; C31.2=GND,https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+SAR_MAXM10S_BuckBoost,"ESP supply, native USB, UART and storage pins",PASS_DESK,U1.1=GND; U1.2=+3V3; U1.40=GND; U1.41=GND; U1.3=ESP_EN; U1.13=USB_DM; U1.14=USB_DP; U1.36=GNSS_TO_MCU; U1.37=MCU_TO_GNSS; U1.39=SD_CS; U1.7=SD_SCK; U1.12=SD_MISO; U1.17=SD_MOSI,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,Octal PSRAM and unused straps not used as peripherals,PASS_DESK,U1.28=NC; U1.29=NC; U1.30=NC; U1.15=NC; U1.16=NC; U1.26=NC,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,R5 value,PASS_DESK,10k,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,R5 endpoints,PASS_DESK,R5.1=+3V3; R5.2=ESP_EN,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,R6 value,PASS_DESK,10k,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,R6 endpoints,PASS_DESK,R6.1=+3V3; R6.2=ESP_BOOT,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,Reset and boot buttons,PASS_DESK,C5.1=ESP_EN; C5.2=GND; SW1.1=GND; SW1.2=ESP_EN; SW2.1=GND; SW2.2=ESP_BOOT; U1.27=ESP_BOOT,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_MAXM10S_BuckBoost,R1 value,PASS_DESK,5.1k 1%,https://www.gct.co/connector/usb4105
+SAR_MAXM10S_BuckBoost,R1 endpoints,PASS_DESK,R1.1=CC1; R1.2=GND,https://www.gct.co/connector/usb4105
+SAR_MAXM10S_BuckBoost,R2 value,PASS_DESK,5.1k 1%,https://www.gct.co/connector/usb4105
+SAR_MAXM10S_BuckBoost,R2 endpoints,PASS_DESK,R2.1=CC2; R2.2=GND,https://www.gct.co/connector/usb4105
+SAR_MAXM10S_BuckBoost,USB connector duplicates and ESD polarity,PASS_DESK,J1.A6=USB_D+; J1.B6=USB_D+; J1.A7=USB_D-; J1.B7=USB_D-; U2.1=USB_D+; U2.2=USB_D-; U2.3=GND; R3.1=USB_D+; R3.2=USB_DP; R4.1=USB_D-; R4.2=USB_DM,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf
+SAR_MAXM10S_BuckBoost,USB ESD has no VBUS connection,PASS_DESK,TPD2EUSB30ADRTR,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf
+SAR_MAXM10S_BuckBoost,BQ24074 power and controls physical mapping,PASS_DESK,U3.1=BAT_NTC; U3.2=VBAT; U3.3=VBAT; U3.4=CHARGE_DISABLE; U3.5=BQ_EN2; U3.6=BQ_EN1; U3.8=GND; U3.10=VSYS; U3.11=VSYS; U3.12=ILIM; U3.13=USB_5V; U3.14=NC; U3.15=NC; U3.16=ISET; U3.17=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R10 value,PASS_DESK,100k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R10 endpoints,PASS_DESK,R10.1=BQ_EN1; R10.2=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R23 value,PASS_DESK,100k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R23 endpoints,PASS_DESK,R23.1=BQ_EN2; R23.2=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,BQ control GPIOs,PASS_DESK,U1.4=BQ_EN1; U1.8=BQ_EN2,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf ; https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,Charging disabled by default,PASS_DESK,JP2 DNP/open; R11 pulls CE_N high from USB_5V,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R11 value,PASS_DESK,100k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R11 endpoints,PASS_DESK,R11.1=USB_5V; R11.2=CHARGE_DISABLE,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R13 value,PASS_DESK,8.66k 1%,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R13 endpoints,PASS_DESK,R13.1=ISET; R13.2=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,ISET tolerance within specified resistor range,PASS_DESK,8.861k conservative upper bound including 1% and 130C at 100ppm/C; nominal 8.66k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,BAT capacitor increased with explicit MPN/package,PASS_DESK,22uF 16V X5R 1206; effective capacitance still conditional,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,TPS63802 physical switch and feedback pin mapping,PASS_DESK,U4.1=REG_EN; U4.2=GND; U4.3=GND; U4.4=REG_FB; U4.5=NC; U4.6=+3V3; U4.7=SW_L2; U4.8=GND; U4.9=SW_L1; U4.10=VSYS; L1.1=SW_L1; L1.2=SW_L2,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_MAXM10S_BuckBoost,R19 value,PASS_DESK,511k 1%,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_MAXM10S_BuckBoost,R19 endpoints,PASS_DESK,R19.1=+3V3; R19.2=REG_FB,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_MAXM10S_BuckBoost,R20 value,PASS_DESK,90.9k 1%,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_MAXM10S_BuckBoost,R20 endpoints,PASS_DESK,R20.1=REG_FB; R20.2=GND,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_MAXM10S_BuckBoost,Selected power inductor matches design value,PASS_DESK,"0.47uH; 8A RMS, 12A saturation at 20% inductance drop; high-current fault behavior remains layout/thermal dependent",https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf
+SAR_MAXM10S_BuckBoost,MAX17048 positive CELL and independent I2C supply compatibility,PASS_DESK,U6.1=GND; U6.2=VBAT; U6.3=VBAT; U6.4=GND; U6.5=BAT_ALERT_N; U6.6=GND; U6.7=I2C_SCL; U6.8=I2C_SDA; U6.9=GND,https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf
+SAR_MAXM10S_BuckBoost,R40 value,PASS_DESK,4.7k 1%,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R40 endpoints,PASS_DESK,R40.1=+3V3; R40.2=I2C_SDA,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R41 value,PASS_DESK,4.7k 1%,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,R41 endpoints,PASS_DESK,R41.1=+3V3; R41.2=I2C_SCL,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_MAXM10S_BuckBoost,Passive MAX antenna path has no DC bias,PASS_DESK,U5.11=GNSS_RF; J4.1=GNSS_RF; J4.2=GND; D3.1=GNSS_RF; D3.2=GND,https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+SAR_MAXM10S_BuckBoost,No antenna power branch fitted,PASS_DESK,"['D3.1', 'J4.1', 'U5.11']",https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf
+SAR_SAMM10Q_BuckBoost,All physical manufacturer pin checks re-evaluated,PASS_DESK,111 actual exported pins checked; initial physical-function review retained,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf ; https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_SAMM10Q_BuckBoost,microSD SPI physical pin functions,PASS_DESK,J3.1=SD_DAT2; J3.2=SD_CS; J3.3=SD_MOSI; J3.4=+3V3; J3.5=SD_SCK; J3.6=GND; J3.7=SD_MISO; J3.8=SD_DAT1; J3.9=NC; J3.10=NC; J3.SH=GND,https://www.hirose.com/product/p/CL0609-0031-0-00
+SAR_SAMM10Q_BuckBoost,R101 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R101 endpoints,PASS_DESK,R101.1=+3V3; R101.2=SD_MOSI,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R102 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R102 endpoints,PASS_DESK,R102.1=+3V3; R102.2=SD_MISO,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R103 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R103 endpoints,PASS_DESK,R103.1=+3V3; R103.2=SD_CS,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R104 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R104 endpoints,PASS_DESK,R104.1=SD_DAT1; R104.2=+3V3,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R105 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,R105 endpoints,PASS_DESK,R105.1=SD_DAT2; R105.2=+3V3,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,No clock pull-up fitted,PASS_DESK,"['J3.5', 'U1.7']",https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_SAMM10Q_BuckBoost,GNSS common VCC/VIO; backup and voltage-select states,PASS_DESK,U5.17=GNSS_3V3; U5.2=GNSS_3V3; U5.3=NC,https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_SAMM10Q_BuckBoost,GNSS UART direction,PASS_DESK,U5.13=GNSS_TO_MCU_PIN; R30.2=GNSS_TO_MCU_PIN; R30.1=GNSS_TO_MCU; U5.14=MCU_TO_GNSS_PIN; R31.2=MCU_TO_GNSS_PIN; R31.1=MCU_TO_GNSS,https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_SAMM10Q_BuckBoost,GNSS filtered supply and bypass capacitors,PASS_DESK,FB1.1=+3V3; FB1.2=GNSS_3V3; C30.1=GNSS_3V3; C30.2=GND; C31.1=GNSS_3V3; C31.2=GND,https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_SAMM10Q_BuckBoost,"ESP supply, native USB, UART and storage pins",PASS_DESK,U1.1=GND; U1.2=+3V3; U1.40=GND; U1.41=GND; U1.3=ESP_EN; U1.13=USB_DM; U1.14=USB_DP; U1.36=GNSS_TO_MCU; U1.37=MCU_TO_GNSS; U1.39=SD_CS; U1.7=SD_SCK; U1.12=SD_MISO; U1.17=SD_MOSI,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,Octal PSRAM and unused straps not used as peripherals,PASS_DESK,U1.28=NC; U1.29=NC; U1.30=NC; U1.15=NC; U1.16=NC; U1.26=NC,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,R5 value,PASS_DESK,10k,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,R5 endpoints,PASS_DESK,R5.1=+3V3; R5.2=ESP_EN,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,R6 value,PASS_DESK,10k,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,R6 endpoints,PASS_DESK,R6.1=+3V3; R6.2=ESP_BOOT,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,Reset and boot buttons,PASS_DESK,C5.1=ESP_EN; C5.2=GND; SW1.1=GND; SW1.2=ESP_EN; SW2.1=GND; SW2.2=ESP_BOOT; U1.27=ESP_BOOT,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+SAR_SAMM10Q_BuckBoost,R1 value,PASS_DESK,5.1k 1%,https://www.gct.co/connector/usb4105
+SAR_SAMM10Q_BuckBoost,R1 endpoints,PASS_DESK,R1.1=CC1; R1.2=GND,https://www.gct.co/connector/usb4105
+SAR_SAMM10Q_BuckBoost,R2 value,PASS_DESK,5.1k 1%,https://www.gct.co/connector/usb4105
+SAR_SAMM10Q_BuckBoost,R2 endpoints,PASS_DESK,R2.1=CC2; R2.2=GND,https://www.gct.co/connector/usb4105
+SAR_SAMM10Q_BuckBoost,USB connector duplicates and ESD polarity,PASS_DESK,J1.A6=USB_D+; J1.B6=USB_D+; J1.A7=USB_D-; J1.B7=USB_D-; U2.1=USB_D+; U2.2=USB_D-; U2.3=GND; R3.1=USB_D+; R3.2=USB_DP; R4.1=USB_D-; R4.2=USB_DM,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf
+SAR_SAMM10Q_BuckBoost,USB ESD has no VBUS connection,PASS_DESK,TPD2EUSB30ADRTR,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf
+SAR_SAMM10Q_BuckBoost,BQ24074 power and controls physical mapping,PASS_DESK,U3.1=BAT_NTC; U3.2=VBAT; U3.3=VBAT; U3.4=CHARGE_DISABLE; U3.5=BQ_EN2; U3.6=BQ_EN1; U3.8=GND; U3.10=VSYS; U3.11=VSYS; U3.12=ILIM; U3.13=USB_5V; U3.14=NC; U3.15=NC; U3.16=ISET; U3.17=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R10 value,PASS_DESK,100k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R10 endpoints,PASS_DESK,R10.1=BQ_EN1; R10.2=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R23 value,PASS_DESK,100k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R23 endpoints,PASS_DESK,R23.1=BQ_EN2; R23.2=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,BQ control GPIOs,PASS_DESK,U1.4=BQ_EN1; U1.8=BQ_EN2,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf ; https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,Charging disabled by default,PASS_DESK,JP2 DNP/open; R11 pulls CE_N high from USB_5V,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R11 value,PASS_DESK,100k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R11 endpoints,PASS_DESK,R11.1=USB_5V; R11.2=CHARGE_DISABLE,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R13 value,PASS_DESK,8.66k 1%,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R13 endpoints,PASS_DESK,R13.1=ISET; R13.2=GND,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,ISET tolerance within specified resistor range,PASS_DESK,8.861k conservative upper bound including 1% and 130C at 100ppm/C; nominal 8.66k,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,BAT capacitor increased with explicit MPN/package,PASS_DESK,22uF 16V X5R 1206; effective capacitance still conditional,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,TPS63802 physical switch and feedback pin mapping,PASS_DESK,U4.1=REG_EN; U4.2=GND; U4.3=GND; U4.4=REG_FB; U4.5=NC; U4.6=+3V3; U4.7=SW_L2; U4.8=GND; U4.9=SW_L1; U4.10=VSYS; L1.1=SW_L1; L1.2=SW_L2,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_SAMM10Q_BuckBoost,R19 value,PASS_DESK,511k 1%,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_SAMM10Q_BuckBoost,R19 endpoints,PASS_DESK,R19.1=+3V3; R19.2=REG_FB,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_SAMM10Q_BuckBoost,R20 value,PASS_DESK,90.9k 1%,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_SAMM10Q_BuckBoost,R20 endpoints,PASS_DESK,R20.1=REG_FB; R20.2=GND,https://www.ti.com/lit/ds/symlink/tps63802.pdf
+SAR_SAMM10Q_BuckBoost,Selected power inductor matches design value,PASS_DESK,"0.47uH; 8A RMS, 12A saturation at 20% inductance drop; high-current fault behavior remains layout/thermal dependent",https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf
+SAR_SAMM10Q_BuckBoost,MAX17048 positive CELL and independent I2C supply compatibility,PASS_DESK,U6.1=GND; U6.2=VBAT; U6.3=VBAT; U6.4=GND; U6.5=BAT_ALERT_N; U6.6=GND; U6.7=I2C_SCL; U6.8=I2C_SDA; U6.9=GND,https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf
+SAR_SAMM10Q_BuckBoost,R40 value,PASS_DESK,4.7k 1%,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R40 endpoints,PASS_DESK,R40.1=+3V3; R40.2=I2C_SDA,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R41 value,PASS_DESK,4.7k 1%,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_SAMM10Q_BuckBoost,R41 endpoints,PASS_DESK,R41.1=+3V3; R41.2=I2C_SCL,https://www.ti.com/lit/ds/symlink/bq24074.pdf
+SAR_XIAO_SAMM10Q_Hybrid,All physical manufacturer pin checks re-evaluated,PASS_DESK,45 actual exported pins checked; initial physical-function review retained,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf ; https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_XIAO_SAMM10Q_Hybrid,microSD SPI physical pin functions,PASS_DESK,J3.1=SD_DAT2; J3.2=SD_CS; J3.3=SD_MOSI; J3.4=+3V3; J3.5=SD_SCK; J3.6=GND; J3.7=SD_MISO; J3.8=SD_DAT1; J3.9=NC; J3.10=NC; J3.SH=GND,https://www.hirose.com/product/p/CL0609-0031-0-00
+SAR_XIAO_SAMM10Q_Hybrid,R101 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R101 endpoints,PASS_DESK,R101.1=+3V3; R101.2=SD_MOSI,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R102 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R102 endpoints,PASS_DESK,R102.1=+3V3; R102.2=SD_MISO,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R103 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R103 endpoints,PASS_DESK,R103.1=+3V3; R103.2=SD_CS,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R104 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R104 endpoints,PASS_DESK,R104.1=SD_DAT1; R104.2=+3V3,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R105 value,PASS_DESK,10k 1%,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,R105 endpoints,PASS_DESK,R105.1=SD_DAT2; R105.2=+3V3,https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,No clock pull-up fitted,PASS_DESK,"['J3.5', 'U1.9']",https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sd_pullup_requirements.html
+SAR_XIAO_SAMM10Q_Hybrid,GNSS common VCC/VIO; backup and voltage-select states,PASS_DESK,U5.17=GNSS_3V3; U5.2=GNSS_3V3; U5.3=NC,https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_XIAO_SAMM10Q_Hybrid,GNSS UART direction,PASS_DESK,U5.13=GNSS_TO_MCU_PIN; R30.2=GNSS_TO_MCU_PIN; R30.1=GNSS_TO_MCU; U5.14=MCU_TO_GNSS_PIN; R31.2=MCU_TO_GNSS_PIN; R31.1=MCU_TO_GNSS,https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_XIAO_SAMM10Q_Hybrid,GNSS filtered supply and bypass capacitors,PASS_DESK,FB1.1=+3V3; FB1.2=GNSS_3V3; C30.1=GNSS_3V3; C30.2=GND; C31.1=GNSS_3V3; C31.2=GND,https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf
+SAR_XIAO_SAMM10Q_Hybrid,XIAO physical header assignments,PASS_DESK,U1.1=SD_CS; U1.7=MCU_TO_GNSS; U1.8=GNSS_TO_MCU; U1.9=SD_SCK; U1.10=SD_MISO; U1.11=SD_MOSI; U1.12=+3V3; U1.13=GND; U1.14=NC,https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+SAR_XIAO_SAMM10Q_Hybrid,Separate actual underside BAT pad harness,PASS_DESK,J2.1=VBAT; J2.2=GND; J5.1=VBAT; J5.2=GND,https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+SAR_XIAO_SAMM10Q_Hybrid,No second charger or converter on hybrid carrier,PASS_DESK,Power circuit is contained on the XIAO and remains revision-dependent,https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/

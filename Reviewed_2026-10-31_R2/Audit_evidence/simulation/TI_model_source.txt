@@ -1,0 +1,4 @@
+TI TPS63802 transient model source: https://www.ti.com/lit/zip/slvmcx1
+Original downloaded model retained under Reviews/Deep_Review_2026-10-31/simulation/TPS63802_TRANS.LIB.
+It did not simulate successfully with local ngspice; no converter waveform exists.
+USB DC check uses published ST USBLC6-2 diode parameters; see script limitations and primary source in Deep_review.txt.

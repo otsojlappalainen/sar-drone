@@ -1,0 +1,4 @@
+PASS: 13 functional nets match the intended circuit exactly.
+PASS: 12 intentional no-connect pins match.
+PASS: all 20 on-board component symbols have matching footprint pad numbers.
+These checks do not verify physical dimensions, assembly, power headroom or PCB routing.

@@ -1,0 +1,27 @@
+{
+  "project": "SAR_MAXM10S_BuckBoost",
+  "revision": "R2 / placement P2 UNROUTED",
+  "ERC_configured_violations": 0,
+  "ERC_warnings_with_ignored_rules_enabled": {
+    "four_way_junction": 2,
+    "footprint_filter": 5
+  },
+  "physical_manufacturer_pin_checks": 109,
+  "placement_DRC_counts": {
+    "hole_clearance": 4,
+    "copper_edge_clearance": 2,
+    "drill_out_of_range": 12,
+    "text_height": 57,
+    "silk_overlap": 13,
+    "silk_over_copper": 5
+  },
+  "unrouted_connections": 153,
+  "board_net_check": {
+    "footprints": 57,
+    "numbered_pads": 248,
+    "all_pad_nets_match": true,
+    "tracks": 0,
+    "copper_zones": 0
+  },
+  "PDF_pages": 3
+}

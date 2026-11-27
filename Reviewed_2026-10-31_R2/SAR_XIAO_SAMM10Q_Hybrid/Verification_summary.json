@@ -1,0 +1,23 @@
+{
+  "project": "SAR_XIAO_SAMM10Q_Hybrid",
+  "revision": "R2 / placement P2 UNROUTED",
+  "ERC_configured_violations": 0,
+  "ERC_warnings_with_ignored_rules_enabled": {
+    "footprint_filter": 2
+  },
+  "physical_manufacturer_pin_checks": 45,
+  "placement_DRC_counts": {
+    "text_height": 17,
+    "silk_overlap": 2,
+    "silk_over_copper": 15
+  },
+  "unrouted_connections": 47,
+  "board_net_check": {
+    "footprints": 17,
+    "numbered_pads": 90,
+    "all_pad_nets_match": true,
+    "tracks": 0,
+    "copper_zones": 0
+  },
+  "PDF_pages": 2
+}

@@ -1,0 +1,5 @@
+PASS: 14 functional nets match the intended pin manifest.
+PASS: all 73 component pins are connected or explicitly marked no-connect (15).
+PASS: 17 PCB symbols match footprint pad-number sets.
+Battery connects via J2/J5 to actual XIAO underside BAT pads; no extra charger or thermistor is fitted.
+Net and pad-number checks do not validate dimensions, physical RF layout, thermal behavior or firmware.

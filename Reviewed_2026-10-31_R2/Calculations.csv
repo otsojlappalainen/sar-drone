@@ -1,0 +1,24 @@
+﻿Calculation,Value,Units,Assumptions_and_limits
+Buck-boost nominal setpoint,3.3107810781078104,V,0.5V reference; Rtop511k/Rbottom90.9k
+Conservative PWM DC lower corner,3.1353949254379407,V,"1% reference,1% resistors,independent100ppm/C over25C to-40C, +/-100nA bias bound; excludes PFM ripple/transients"
+Conservative PWM DC upper corner,3.49108410687065,V,Same assumptions; temperatures limited by ESP module -40..65C; not a PFM or transient guarantee
+Remaining upper DC margin to 3.6V,0.10891589312935013,V,PWM bounding calculation only; load-release overshoot still requires measurement
+ISET old 8.87k upper tolerance,8958.7,ohm,Exceeded recommended8900ohm even without temperature drift
+ISET new 8.66k upper tolerance,8746.6,ohm,1% tolerance only
+ISET new with conservative resistor temperature allowance,8860.3058,ohm,130C from25C and100ppm/C; resistor-only bound
+Nominal programmed charge current,0.10277136258660508,A,BQ typical current factor; charging remains disabled until pack qualified
+Programmed charge current lower tolerance,0.09112112135001028,A,"BQ min current factor,1% resistor; excludes temperature drift"
+Programmed charge current upper tolerance,0.11372384351599132,A,"BQ max current factor,1% resistor; excludes temperature drift"
+ILIM adapter-mode upper current,0.5622568729364846,A,Do not interpret3.09k as a hard500mA cap; adapter mode not allowed on ordinaryUSB
+USB100 estimated available 3.3V current,0.119609237414853,A,"Optimistic4.4V VSYS,100mA input,90%converter; excludes other loads/DPPM/inrush; no guaranteed boot"
+USB500 estimated available 3.3V current,0.5681438777205516,A,Typical475mA input limit; battery supplements larger bursts; thermal/source limits excluded
+1A output estimated battery draw at3V,1.2983455208265924,A,"Illustrative85%efficiency; wiring,BQ pass-FET losses and battery ESR excluded"
+GNSS full linear ramp shortest time,82.76952695269526,us,25us/V at actualV_IO; use datasheet measurement definition; linear full-ramp equivalent
+GNSS full linear ramp longest time,115877.33773377337,us,35000us/V; not a measured converter ramp
+Input cap minimum remaining bias fraction,0.26143790849673204,fraction,"Cin2x10uF,10%tolerance,X5R15%temp; ageing and combined effects not guaranteed"
+Output cap minimum remaining bias fraction,0.2339572192513369,fraction,"Cout2x22uF,20%tol,X5R15%temp; requires remaining fraction above this value"
+BAT cap minimum remaining bias fraction,0.3141711229946524,fraction,4.7uF conservative effective target; BQ nominal reference range4.7..47uF; no claim prior4.7uF fails
+MAX WiFi isolation to published test point,38,dB,"20dBm transmitter illustrative;2440MHz MAX table43 typical low-gain,64QAM10MHz roomtemp; not WiFi qualification"
+MAX WiFi isolation with illustrative margin,44,dB,Illustrative6dB additional margin; antenna S21 measurement required
+I2C low sink at3.6V,0.0006808510638297873,A,~0.68mA below MAX17048 4mA sink test; confirms pullup not too strong
+4.7k I2C bus capacitance for300ns rise,7.533316090409837e-11,F,Fast-mode illustrative maximum; actual routing/capacitance and waveform unmeasured

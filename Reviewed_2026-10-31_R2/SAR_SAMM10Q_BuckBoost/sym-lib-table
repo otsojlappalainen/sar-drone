@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "SAR_SAMM10Q_BuckBoost") (type "KiCad") (uri "${KIPRJMOD}/libraries/SAR_SAMM10Q_BuckBoost.kicad_sym") (options "") (descr "Self-contained October 31 draft")))

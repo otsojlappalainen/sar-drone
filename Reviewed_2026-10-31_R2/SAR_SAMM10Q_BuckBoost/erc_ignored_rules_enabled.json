@@ -1,0 +1,136 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-31T20:28:51",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0d14a575-fb06-4e91-87f0-51ac6450b275",
+            "violations": [
+                {
+                    "description": "Four items connected at 609600, 1333500",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR109 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 133.35
+                            },
+                            "uuid": "4e6e7e0f-c3ea-4f82-ae2e-ef602daf791f"
+                        },
+                        {
+                            "description": "Symbol #FLG108 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 133.35
+                            },
+                            "uuid": "7141ed70-2eaf-42e9-b40b-d951ca0cf4f9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 1803400, 2349500",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR102 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 180.34,
+                                "y": 234.95
+                            },
+                            "uuid": "4c435bc7-6969-4ace-8641-19caf1e06aae"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 7,62 mm",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 234.95
+                            },
+                            "uuid": "8e368a0f-93ef-487c-b314-f6e436d65248"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Assigned footprint (pinheader_1x02_p2.54mm_vertical) doesn't match footprint filters (Jumper* TestPoint*2Pads* TestPoint*Bridge*)",
+                    "items": [
+                        {
+                            "description": "Symbol JP2 [Jumper_2_Open]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 187.96
+                            },
+                            "uuid": "0098984f-9bcb-47e7-abc9-5d93afd69039"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint () doesn't match footprint filters (R_* RV_*)",
+                    "items": [
+                        {
+                            "description": "Symbol RT1 [Thermistor_NTC]",
+                            "pos": {
+                                "x": 55.88,
+                                "y": 236.22
+                            },
+                            "uuid": "35a0f33c-8def-497c-8f01-03eb11b5b3fb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (pinheader_1x02_p2.54mm_vertical) doesn't match footprint filters (Jumper* TestPoint*2Pads* TestPoint*Bridge*)",
+                    "items": [
+                        {
+                            "description": "Symbol JP1 [Jumper_2_Open]",
+                            "pos": {
+                                "x": 238.76,
+                                "y": 104.14
+                            },
+                            "uuid": "e74b0f39-9474-4d2f-8494-3725b06ee130"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (bourns_srp4020ta) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)",
+                    "items": [
+                        {
+                            "description": "Symbol L1 [L]",
+                            "pos": {
+                                "x": 299.72,
+                                "y": 25.4
+                            },
+                            "uuid": "b89769a7-cce3-45fe-9934-09afd0484615"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                }
+            ]
+        },
+        {
+            "path": "/Power / battery monitor/",
+            "uuid_path": "/0d14a575-fb06-4e91-87f0-51ac6450b275/e06bd53e-4024-47c2-822f-235cad49ad5a",
+            "violations": []
+        },
+        {
+            "path": "/GNSS / SAM-M10Q/",
+            "uuid_path": "/0d14a575-fb06-4e91-87f0-51ac6450b275/b6d1ddae-8f87-4174-9100-d20b29fe9eaf",
+            "violations": []
+        }
+    ],
+    "source": "SAR_SAMM10Q_BuckBoost.kicad_sch"
+}

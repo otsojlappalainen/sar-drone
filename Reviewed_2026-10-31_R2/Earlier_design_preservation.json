@@ -1,0 +1,22 @@
+{
+  "SAR_Minimal_LDO_Readable\\Power.kicad_sch": true,
+  "SAR_Minimal_LDO_Readable\\SAR_Minimal_LDO_Readable.kicad_pro": true,
+  "SAR_Minimal_LDO_Readable\\SAR_Minimal_LDO_Readable.kicad_sch": true,
+  "SAR_Minimal_LDO_Readable\\libraries\\SAR_Minimal_LDO_Readable.kicad_sym": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\C_0603_1608Metric.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\C_0805_2012Metric.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\ESP32-S3-WROOM-1.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\L_0603_1608Metric.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\microSD_HC_Hirose_DM3AT-SF-PEJM5.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\PinHeader_1x02_P2.54mm_Vertical.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\R_0603_1608Metric.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\SOT-23-5.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\SOT-23-6.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\SW_SPST_TL3305A.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\Texas_DPY0002A_0.6x1mm_P0.65mm.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\ublox_MAX.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod": true,
+  "SAR_Minimal_LDO_Readable\\footprints\\SAR_Minimal_LDO_Readable.pretty\\VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.kicad_mod": true
+}

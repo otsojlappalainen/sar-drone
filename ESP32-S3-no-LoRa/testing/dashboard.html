@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAR Bench Monitor</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --head-bg: #fafafa;
+      --border: #dfe3e8;
+      --border-soft: #eef0f3;
+      --ink: #111827;
+      --muted: #667085;
+      --subtle: #98a2b3;
+      --accent: #1d4ed8;
+      --ble: #0284c7;
+      --client: #4f46e5;
+      --probe: #d97706;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      height: 44px;
+      padding: 0 16px;
+      background: var(--head-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand h1 { margin: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .status-line { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+    .status-dot { width: 7px; height: 7px; background: var(--warn); }
+    .status-dot.ok { background: var(--ok); }
+    .status-dot.err { background: var(--err); }
+
+    .toolbar { display: flex; align-items: center; gap: 6px; }
+
+    button, select {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: #9ca3af; background: #f9fafb; }
+    button.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    main { width: 100%; display: grid; grid-template-columns: 1.05fr 0.95fr; }
+    .pane { background: var(--bg); display: flex; flex-direction: column; min-width: 0; }
+    .full { grid-column: 1 / -1; border-bottom: 1px solid var(--border); }
+    .left-pane { border-right: 1px solid var(--border); }
+    .right-col { display: flex; flex-direction: column; min-width: 0; }
+    .right-top { border-bottom: 1px solid var(--border); }
+
+    .pane-head {
+      height: 36px;
+      padding: 0 16px;
+      background: var(--head-bg);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pane-title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .head-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tabs { display: inline-flex; border: 1px solid var(--border); }
+    .tabs button {
+      height: 22px;
+      padding: 0 8px;
+      border: none;
+      border-right: 1px solid var(--border);
+      font-size: 11px;
+    }
+    .tabs button:last-child { border-right: none; }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 2px; }
+
+    .canvas-wrap { padding: 10px 14px 12px; }
+    canvas { display: block; width: 100%; }
+    #specCanvas { height: 230px; cursor: crosshair; }
+    #satCanvas { height: 145px; }
+
+    #trackBar {
+      display: none;
+      padding: 7px 16px;
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+    #trackBar.visible { display: flex; }
+    .track-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .track-name { font-weight: 600; color: var(--ink); }
+    .track-detail { color: var(--warn); font-variant-numeric: tabular-nums; }
+
+    #mapWrap { position: relative; height: 400px; background: #eef1f5; }
+    #map { width: 100%; height: 100%; }
+    #mapFallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 0.75fr 0.9fr 0.75fr 0.75fr;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .metric { padding: 10px 14px; border-right: 1px solid var(--border-soft); min-width: 0; }
+    .metric:last-child { border-right: none; }
+    .metric-label { font-size: 11px; font-weight: 500; color: var(--muted); margin-bottom: 2px; }
+    .metric-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .table-wrap { height: 262px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 11px;
+      text-align: left;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.tracked { background: #eff6ff; }
+    tr:last-child td { border-bottom: none; }
+
+    .cat-tag { font-size: 11px; font-weight: 600; }
+    .cat-router { color: var(--muted); }
+    .cat-client { color: var(--client); }
+    .cat-probe { color: var(--probe); }
+    .cat-ble { color: var(--ble); }
+    .cat-direct { color: var(--accent); }
+
+    .name-cell { max-width: 195px; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+    .name-cell.unnamed {
+      color: var(--muted);
+      font-weight: 400;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+    }
+    .rot-note { color: var(--probe); font-size: 11px; font-weight: 600; margin-left: 5px; }
+    .spark-cell { width: 78px; }
+    .rssi-cell { width: 64px; text-align: right; font-weight: 500; }
+    .age-cell { color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+      .left-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>SAR Bench Monitor</h1>
+      <span class="status-line">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">Connecting</span>
+      </span>
+    </div>
+    <div class="toolbar">
+      <button id="btnHop" onclick="sendCmd('HOP')">Scan 1–13</button>
+      <select id="chSelect" onchange="if(this.value) sendCmd('CH ' + this.value)">
+        <option value="">Channel</option>
+        <option value="1">Ch 1 · 2412 MHz</option>
+        <option value="2">Ch 2 · 2417 MHz</option>
+        <option value="3">Ch 3 · 2422 MHz</option>
+        <option value="4">Ch 4 · 2427 MHz</option>
+        <option value="5">Ch 5 · 2432 MHz</option>
+        <option value="6">Ch 6 · 2437 MHz</option>
+        <option value="7">Ch 7 · 2442 MHz</option>
+        <option value="8">Ch 8 · 2447 MHz</option>
+        <option value="9">Ch 9 · 2452 MHz</option>
+        <option value="10">Ch 10 · 2457 MHz</option>
+        <option value="11">Ch 11 · 2462 MHz</option>
+        <option value="12">Ch 12 · 2467 MHz</option>
+        <option value="13">Ch 13 · 2472 MHz</option>
+      </select>
+      <button onclick="sendCmd('RESET_PEAK')">Reset Peak</button>
+      <button id="btnForest" onclick="toggleForestMode()">Forest Mode</button>
+      <select id="envSelect" onchange="setEnv(this.value)">
+        <option value="forest" selected>Forest (n=3.2)</option>
+        <option value="open">Open Air (n=2.2)</option>
+        <option value="indoor">Indoor (n=3.6)</option>
+      </select>
+      <button id="btnFollow" class="active" onclick="toggleFollow()">Follow GPS</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane full">
+      <div class="pane-head">
+        <div class="pane-title">2.4 GHz Signal Spectrum</div>
+        <div class="head-meta">
+          <span id="hoverReadout"></span>
+          <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Live</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--probe)"></span>Peak</span>
+          <span class="legend-item"><span class="swatch" style="background:#cbd5e1"></span>Noise floor</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="specCanvas"></canvas>
+      </div>
+    </section>
+
+    <section class="pane left-pane">
+      <div class="pane-head">
+        <div class="pane-title">GPS Location</div>
+        <div class="head-meta">
+          <span id="fixLabel">Searching</span>
+          <button style="height:22px;padding:0 8px;font-size:11px" onclick="sendCmd('CLEAR_TRACK')">Clear Track</button>
+        </div>
+      </div>
+      <div id="trackBar">
+        <div class="track-info">
+          <span class="track-name" id="trackName">Tracking</span>
+          <span class="track-detail" id="trackDetail"></span>
+        </div>
+        <button style="height:22px;padding:0 8px;font-size:11px" onclick="stopTracking()">Stop</button>
+      </div>
+      <div id="mapWrap">
+        <div id="map"></div>
+        <div id="mapFallback">Map unavailable offline</div>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric">
+          <div class="metric-label">Coordinates</div>
+          <div class="metric-value" id="mCoords">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Altitude</div>
+          <div class="metric-value" id="mAlt">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Satellites</div>
+          <div class="metric-value" id="mSats">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Speed</div>
+          <div class="metric-value" id="mSpeed">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">UTC Time</div>
+          <div class="metric-value" id="mTime">--</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="right-col">
+      <section class="pane right-top">
+        <div class="pane-head">
+          <div class="pane-title">Tracked Sources</div>
+          <div class="head-meta">
+            <div class="tabs">
+              <button id="fAll" class="active" onclick="setFilter('all')">All</button>
+              <button id="fRouter" onclick="setFilter('router')">Routers</button>
+              <button id="fClient" onclick="setFilter('client')">Devices</button>
+              <button id="fProbe" onclick="setFilter('probe')">Probes</button>
+              <button id="fBle" onclick="setFilter('ble')">BLE</button>
+            </div>
+            <span id="sigCount">0</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Tracked</th>
+                <th class="spark-cell">History</th>
+                <th class="rssi-cell">Strength</th>
+              </tr>
+            </thead>
+            <tbody id="sigBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <div class="pane-title">Satellite Signal Strength (dB-Hz)</div>
+          <div class="head-meta" id="satMeta">0 visible</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="satCanvas"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    let latestState = null;
+    let hoverFreqMhz = null;
+    let followGps = true;
+    let catFilter = "all";
+    let map = null, marker = null, accCircle = null, trackLine = null;
+    let heatLayer = null, estMarker = null, estCircle = null;
+    let hasCenteredMap = false;
+
+    function initMap() {
+      if (typeof L === "undefined") {
+        document.getElementById("mapFallback").style.display = "flex";
+        return;
+      }
+      map = L.map("map", { zoomControl: true }).setView([60.1866, 24.8283], 13);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+      heatLayer = L.layerGroup().addTo(map);
+      trackLine = L.polyline([], { color: "#1d4ed8", weight: 2.5, opacity: 0.75 }).addTo(map);
+      accCircle = L.circle([60.1866, 24.8283], {
+        radius: 15, color: "#1d4ed8", weight: 1, fillColor: "#1d4ed8", fillOpacity: 0.10
+      });
+      marker = L.circleMarker([60.1866, 24.8283], {
+        radius: 6.5, color: "#ffffff", weight: 2.5, fillColor: "#1d4ed8", fillOpacity: 1
+      });
+      estCircle = L.circle([60.1866, 24.8283], {
+        radius: 25, color: "#d97706", weight: 1.5, dashArray: "5 4", fillColor: "#f59e0b", fillOpacity: 0.08
+      });
+      estMarker = L.circleMarker([60.1866, 24.8283], {
+        radius: 7, color: "#ffffff", weight: 2, fillColor: "#dc2626", fillOpacity: 0.95
+      });
+    }
+
+    function setFilter(f) {
+      catFilter = f;
+      ["All", "Router", "Client", "Probe", "Ble"].forEach(k => {
+        document.getElementById("f" + k).classList.toggle("active", k.toLowerCase() === f);
+      });
+      if (latestState) updateUi(latestState);
+    }
+
+    function toggleFollow() {
+      followGps = !followGps;
+      document.getElementById("btnFollow").classList.toggle("active", followGps);
+    }
+
+    async function sendCmd(command) {
+      try {
+        await fetch("/api/command", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ command })
+        });
+      } catch (e) {}
+    }
+
+    async function trackSource(src) {
+      await fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "source", source_id: src.id, label: src.label })
+      });
+    }
+
+    async function toggleForestMode() {
+      const isForest = latestState?.localization?.mode === "forest";
+      await fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: isForest ? "off" : "forest", label: "All Unknown (Forest)" })
+      });
+    }
+
+    async function stopTracking() {
+      await fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "off" })
+      });
+    }
+
+    async function setEnv(env) {
+      await fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "env", env })
+      });
+    }
+
+    function sizeCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(100, Math.round(rect.width * dpr));
+      const h = Math.max(60, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawSpectrum(state) {
+      const canvas = document.getElementById("specCanvas");
+      const { ctx, w, h } = sizeCanvas(canvas);
+      const pad = { l: 50, r: 14, t: 10, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const minF = state.spec_min_mhz || 2400;
+      const maxF = state.spec_max_mhz || 2484;
+      const minDb = -105, maxDb = -20;
+
+      const xForF = f => pad.l + ((f - minF) / (maxF - minF)) * pw;
+      const yForDb = db => pad.t + ((maxDb - Math.max(minDb, Math.min(maxDb, db))) / (maxDb - minDb)) * ph;
+
+      ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+
+      for (let db = -100; db <= -20; db += 20) {
+        const y = Math.round(yForDb(db)) + 0.5;
+        ctx.strokeStyle = "#eef0f4";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = "#667085";
+        ctx.textAlign = "right";
+        ctx.fillText(db + " dBm", pad.l - 8, y + 4);
+      }
+
+      const activeCh = state.rf?.channel || 0;
+      for (let ch = 1; ch <= 13; ch++) {
+        const f = 2407 + 5 * ch;
+        const x = Math.round(xForF(f)) + 0.5;
+        ctx.strokeStyle = ch === activeCh ? "rgba(29, 78, 216, 0.28)" : "#f3f4f6";
+        ctx.lineWidth = ch === activeCh ? 1.5 : 1;
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+
+        ctx.fillStyle = ch === activeCh ? "#1d4ed8" : "#667085";
+        ctx.textAlign = "center";
+        ctx.fillText("Ch " + ch, x, h - pad.b + 14);
+        if (ch % 2 === 1) {
+          ctx.fillStyle = "#98a2b3";
+          ctx.fillText(f + " MHz", x, h - pad.b + 28);
+        }
+      }
+
+      ctx.strokeStyle = "#d0d5dd";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, h - pad.b + 0.5); ctx.lineTo(w - pad.r, h - pad.b + 0.5); ctx.stroke();
+
+      const noise = state.rf?.noise_floor_dbm ?? -95;
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1;
+      const yn = yForDb(noise);
+      ctx.beginPath(); ctx.moveTo(pad.l, yn); ctx.lineTo(w - pad.r, yn); ctx.stroke();
+      ctx.restore();
+
+      const bins = state.rf?.bins_dbm || [];
+      const peaks = state.peak_bins_dbm || [];
+
+      ctx.strokeStyle = "rgba(217, 119, 6, 0.65)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < peaks.length; i++) {
+        if (peaks[i] == null) continue;
+        const x = xForF(minF + i);
+        const y = yForDb(peaks[i]);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      if (bins.length > 0) {
+        const grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
+        grad.addColorStop(0, "rgba(29, 78, 216, 0.16)");
+        grad.addColorStop(1, "rgba(29, 78, 216, 0.01)");
+
+        ctx.beginPath();
+        let firstX = null, lastX = null;
+        for (let i = 0; i < bins.length; i++) {
+          const val = bins[i] == null ? noise : bins[i];
+          const x = xForF(minF + i);
+          const y = yForDb(val);
+          if (firstX === null) { firstX = x; ctx.moveTo(x, y); } else ctx.lineTo(x, y);
+          lastX = x;
+        }
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 1.75;
+        ctx.stroke();
+
+        if (firstX !== null && lastX !== null) {
+          ctx.lineTo(lastX, h - pad.b);
+          ctx.lineTo(firstX, h - pad.b);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+      }
+
+      if (hoverFreqMhz !== null && hoverFreqMhz >= minF && hoverFreqMhz <= maxF) {
+        const idx = hoverFreqMhz - minF;
+        const x = Math.round(xForF(hoverFreqMhz)) + 0.5;
+        ctx.strokeStyle = "rgba(17, 24, 39, 0.25)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+        const lv = bins[idx];
+        const pk = peaks[idx];
+        document.getElementById("hoverReadout").textContent =
+          `${hoverFreqMhz} MHz · ${lv != null ? lv.toFixed(1) : "--"} dBm (peak ${pk != null ? pk.toFixed(1) : "--"})`;
+      }
+    }
+
+    function drawSats(state) {
+      const canvas = document.getElementById("satCanvas");
+      const { ctx, w, h } = sizeCanvas(canvas);
+      const pad = { l: 30, r: 8, t: 14, b: 22 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const sats = (state.gnss?.sats || [])
+        .filter(s => (s.snr || 0) > 0)
+        .sort((a, b) => (b.snr || 0) - (a.snr || 0))
+        .slice(0, 18);
+
+      ctx.font = "10.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      for (let db = 0; db <= 50; db += 25) {
+        const y = Math.round(pad.t + ph - (db / 55) * ph) + 0.5;
+        ctx.strokeStyle = "#eef0f4";
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = "#98a2b3";
+        ctx.textAlign = "right";
+        ctx.fillText(String(db), pad.l - 6, y + 3);
+      }
+
+      if (!sats.length) {
+        ctx.fillStyle = "#98a2b3";
+        ctx.textAlign = "center";
+        ctx.font = "12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Waiting for satellite signals", pad.l + pw / 2, pad.t + ph / 2);
+        return;
+      }
+
+      const slotW = pw / sats.length;
+      const bw = Math.min(24, Math.max(8, slotW - 8));
+      for (let i = 0; i < sats.length; i++) {
+        const s = sats[i];
+        const snr = Math.max(0, s.snr || 0);
+        const bh = Math.min(1, snr / 55) * ph;
+        const cx = pad.l + i * slotW + slotW / 2;
+        const x = cx - bw / 2;
+
+        ctx.fillStyle = snr >= 30 ? "#1d4ed8" : "#93c5fd";
+        ctx.fillRect(x, pad.t + ph - bh, bw, bh);
+
+        ctx.fillStyle = "#344054";
+        ctx.textAlign = "center";
+        ctx.fillText(String(snr), cx, pad.t + ph - bh - 4);
+        ctx.fillStyle = "#667085";
+        ctx.fillText(`${s.sys}${s.prn}`, cx, h - 6);
+      }
+    }
+
+    function sparkSvg(history, color) {
+      if (!history || history.length < 2) {
+        return `<svg width="68" height="16"><line x1="0" y1="8" x2="68" y2="8" stroke="#e5e7eb" stroke-width="1"/></svg>`;
+      }
+      const w = 68, h = 16;
+      const pts = history.map((v, i) => {
+        const x = (i / (history.length - 1)) * w;
+        const norm = Math.max(0, Math.min(1, (v + 100) / 70));
+        const y = h - 2 - norm * (h - 4);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${color}" stroke-width="1.5" points="${pts}"/></svg>`;
+    }
+
+    function formatDur(sec) {
+      if (sec < 60) return `${sec}s`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}m ${s}s`;
+    }
+
+    function formatUtc(raw) {
+      if (!raw || raw.length < 6) return "--";
+      return `${raw.slice(0, 2)}:${raw.slice(2, 4)}:${raw.slice(4, 6)}`;
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+    }
+
+    function updateLocalizationOverlay(loc) {
+      const bar = document.getElementById("trackBar");
+      const active = loc && loc.mode && loc.mode !== "off";
+      document.getElementById("btnForest").classList.toggle("active", loc?.mode === "forest");
+      bar.classList.toggle("visible", Boolean(active));
+
+      if (map) {
+        heatLayer.clearLayers();
+        if (map.hasLayer(estMarker)) map.removeLayer(estMarker);
+        if (map.hasLayer(estCircle)) map.removeLayer(estCircle);
+      }
+
+      if (!active) return;
+
+      document.getElementById("trackName").textContent = `Tracking: ${loc.label || loc.mode}`;
+      const est = loc.estimate;
+      const estTxt = est ? `Est: ${est.lat.toFixed(5)}, ${est.lon.toFixed(5)} (±${est.uncertainty_m} m)` : "";
+      document.getElementById("trackDetail").textContent = estTxt ? `${loc.status} · ${estTxt}` : loc.status;
+
+      if (map && est) {
+        const radius = Math.max(4, loc.cell_radius_m || 8);
+        for (const [clat, clon, w] of (loc.heatmap || [])) {
+          L.circle([clat, clon], {
+            radius,
+            stroke: false,
+            fillColor: w > 0.72 ? "#dc2626" : "#f59e0b",
+            fillOpacity: Math.min(0.42, w * 0.42)
+          }).addTo(heatLayer);
+        }
+        estCircle.setLatLng([est.lat, est.lon]).setRadius(Math.max(5, est.uncertainty_m)).addTo(map);
+        estMarker.setLatLng([est.lat, est.lon]).addTo(map);
+      }
+    }
+
+    function updateUi(state) {
+      latestState = state;
+
+      const dot = document.getElementById("statusDot");
+      const txt = document.getElementById("statusText");
+      if (state.connected) {
+        dot.className = "status-dot ok";
+        txt.textContent = `Connected · ${state.port}`;
+      } else {
+        dot.className = "status-dot err";
+        txt.textContent = "Disconnected";
+      }
+
+      document.getElementById("btnHop").classList.toggle("active", Boolean(state.rf?.hopping));
+
+      const g = state.gnss || {};
+      const fixEl = document.getElementById("fixLabel");
+      if (g.has_fix) {
+        const acc = g.hdop ? `±${Math.round(g.hdop * 4.5)} m` : "";
+        fixEl.textContent = `${g.fix_mode || 3}D Fix${acc ? " · " + acc : ""}`;
+        fixEl.style.color = "var(--ok)";
+      } else {
+        fixEl.textContent = "Searching";
+        fixEl.style.color = "var(--warn)";
+      }
+
+      document.getElementById("mCoords").textContent =
+        (g.lat != null && g.lon != null) ? `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}` : "--";
+      document.getElementById("mAlt").textContent = g.alt_m != null ? `${g.alt_m.toFixed(1)} m` : "--";
+      document.getElementById("mSats").textContent = `${g.sats_used ?? 0} / ${g.sats_visible ?? 0}`;
+      document.getElementById("mSpeed").textContent = g.speed_kmh != null ? `${g.speed_kmh.toFixed(1)} km/h` : "--";
+      document.getElementById("mTime").textContent = formatUtc(g.utc_time);
+      document.getElementById("satMeta").textContent = `${g.sats_used ?? 0} used · ${g.sats_visible ?? 0} visible`;
+
+      if (g.has_fix && g.lat != null && g.lon != null && map) {
+        const ll = [g.lat, g.lon];
+        marker.setLatLng(ll).addTo(map);
+        accCircle.setLatLng(ll).setRadius(Math.max(5, (g.hdop || 2.5) * 4.5)).addTo(map);
+        trackLine.setLatLngs(state.track || [ll]);
+        if (followGps || !hasCenteredMap) {
+          map.setView(ll, hasCenteredMap ? map.getZoom() : 16);
+          hasCenteredMap = true;
+        }
+      }
+
+      updateLocalizationOverlay(state.localization);
+
+      let list = state.sources || [];
+      if (catFilter === "router") list = list.filter(s => s.category === "router");
+      else if (catFilter === "client") list = list.filter(s => s.category === "client" || s.category === "direct");
+      else if (catFilter === "probe") list = list.filter(s => s.category === "probe");
+      else if (catFilter === "ble") list = list.filter(s => s.category === "ble");
+
+      document.getElementById("sigCount").textContent = `${list.length}`;
+      const loc = state.localization || {};
+      const tbody = document.getElementById("sigBody");
+      tbody.innerHTML = "";
+
+      const catLabels = { router: "Router", client: "Device", probe: "Probe", ble: "BLE", direct: "Direct", other: "Wi-Fi" };
+      const sparkColors = { router: "#667085", client: "#4f46e5", probe: "#d97706", ble: "#0284c7", direct: "#1d4ed8", other: "#667085" };
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--subtle);text-align:center;padding:18px">No sources in this category</td></tr>`;
+      } else {
+        for (const s of list.slice(0, 45)) {
+          const tr = document.createElement("tr");
+          if (loc.mode === "source" && loc.source_id === s.id) tr.className = "tracked";
+          tr.onclick = () => trackSource(s);
+
+          const cLbl = catLabels[s.category] || "Wi-Fi";
+          const cCls = `cat-tag cat-${s.category}`;
+          const col = sparkColors[s.category] || "#1d4ed8";
+          const rotHtml = s.mac_count > 1 ? `<span class="rot-note">${s.mac_count} MACs</span>` : "";
+
+          tr.innerHTML = `
+            <td><span class="${cCls}">${cLbl}</span></td>
+            <td class="name-cell" title="${esc(s.id)} · ${esc(s.mac)}${s.fp ? " · " + esc(s.fp) : ""}">${esc(s.label)}${rotHtml}</td>
+            <td class="age-cell">${formatDur(s.tracked_s)}</td>
+            <td class="spark-cell">${sparkSvg(s.history, col)}</td>
+            <td class="rssi-cell">${s.rssi} dBm</td>`;
+          tbody.appendChild(tr);
+        }
+      }
+
+      drawSpectrum(state);
+      drawSats(state);
+    }
+
+    const specCanvas = document.getElementById("specCanvas");
+    specCanvas.addEventListener("mousemove", e => {
+      if (!latestState) return;
+      const rect = specCanvas.getBoundingClientRect();
+      const padL = 50, padR = 14;
+      const pw = rect.width - padL - padR;
+      const x = e.clientX - rect.left - padL;
+      const minF = latestState.spec_min_mhz || 2400;
+      const maxF = latestState.spec_max_mhz || 2484;
+      const f = Math.round(minF + (x / pw) * (maxF - minF));
+      hoverFreqMhz = (f >= minF && f <= maxF) ? f : null;
+      drawSpectrum(latestState);
+    });
+    specCanvas.addEventListener("mouseleave", () => {
+      hoverFreqMhz = null;
+      document.getElementById("hoverReadout").textContent = "";
+      if (latestState) drawSpectrum(latestState);
+    });
+
+    async function poll() {
+      try {
+        const res = await fetch("/api/state", { cache: "no-store" });
+        if (res.ok) updateUi(await res.json());
+      } catch (e) {
+        document.getElementById("statusDot").className = "status-dot err";
+        document.getElementById("statusText").textContent = "Server offline";
+      }
+    }
+
+    initMap();
+    poll();
+    setInterval(poll, 200);
+    window.addEventListener("resize", () => { if (latestState) updateUi(latestState); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+USB unplugged, live 3.31V USB pullup, conditional DC topology study
+Vlogic logic 0 3.31
+Rpullup logic dp 1500
+Rload vbus 0 385000
+Rdefine dp 0 1e12
+* replacement has no VBUS connection
+Dlow 0 dp DLOW
+Dzener 0 vbus DZENER
+.model DHIGH D(BV=50 CJO=2p IBV=1m M=0.3333 RS=0.52 VJ=0.6 TT=0.1u)
+.model DLOW D(BV=50 CJO=0.9p IBV=1m M=0.3333 RS=0.2 VJ=0.6 TT=0.1u)
+.model DZENER D(BV=7.3 CJO=40p IBV=1m M=0.3333 RS=0.84 VJ=0.6 TT=0.1u)
+.temp 27
+.op
+.end

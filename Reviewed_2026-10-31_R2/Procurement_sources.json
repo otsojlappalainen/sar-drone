@@ -1,0 +1,472 @@
+{
+  "SAM-M10Q-00B": {
+    "Description": "GNSS with integrated RHCP patch antenna",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/u-blox/SAM-M10Q-00B/16672678",
+    "Stock_snapshot": "13390",
+    "Cache_age_at_research": "last week",
+    "Approx_unit_EUR_ex_VAT": "12.07",
+    "Notes": "Recommended for simplest custom RF; ground-plane area and 5.6g matter.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/u-blox/SAM-M10Q-00B/16672678",
+    "Research_date": "2026-10-31"
+  },
+  "MAX-M10S-00B": {
+    "Description": "GNSS receiver without antenna",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/u-blox/MAX-M10S-00B/15712906",
+    "Stock_snapshot": "1738",
+    "Cache_age_at_research": "last week",
+    "Approx_unit_EUR_ex_VAT": "10.03",
+    "Notes": "Use with FXP611 passive antenna in this design.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/u-blox/MAX-M10S-00B/15712906",
+    "Research_date": "2026-10-31"
+  },
+  "113991114": {
+    "Description": "Standard Seeed XIAO ESP32-S3",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/seeed-technology-co-ltd/113991114/19285530",
+    "Stock_snapshot": "9571 (global stock)",
+    "Cache_age_at_research": "today / Finland listing 5 days",
+    "Approx_unit_EUR_ex_VAT": "6.65",
+    "Notes": "Includes external 2.4GHz antenna; battery connects to underside pads. Do not substitute Sense without mechanical review.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991114/19285530",
+    "Research_date": "2026-10-31"
+  },
+  "ESP32-S3-WROOM-1U-N8R8": {
+    "Description": "ESP32-S3 module with external antenna connector",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/espressif-systems/ESP32-S3-WROOM-1U-N8R8/16162638",
+    "Stock_snapshot": "1315 global DigiKey; 66 Mouser EU",
+    "Cache_age_at_research": "today / last week",
+    "Approx_unit_EUR_ex_VAT": "5.40",
+    "Notes": "N8R8 and 1U suffixes matter. Antenna purchased separately.",
+    "Evidence_URL": "https://eu.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-S3-WROOM-1U-N8R8?qs=Li%252BoUPsLEnvOglIa3CypaQ%3D%3D",
+    "Research_date": "2026-10-31"
+  },
+  "FXP611.07.0092C": {
+    "Description": "Passive GNSS flex antenna with 92mm U.FL-compatible cable",
+    "Supplier_URL": "https://www.mouser.fi/en/ProductDetail/Taoglas/FXP611.07.0092C?qs=RuW%2Fu%252BNMQmvGqLjAtZaGrQ%3D%3D",
+    "Stock_snapshot": "938",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "7.88",
+    "Notes": "MAX variant only. No active antenna bias. Mount on plastic, >=10mm from metal/ground per antenna guide. Linear polarization; installed performance must be tested.",
+    "Evidence_URL": "https://www.mouser.fi/en/ProductDetail/Taoglas/FXP611.07.0092C?qs=RuW%2Fu%252BNMQmvGqLjAtZaGrQ%3D%3D",
+    "Research_date": "2026-10-31"
+  },
+  "ANTX100P011B24003": {
+    "Description": "Pulse 2.4GHz PCB Wi-Fi antenna with 100mm U.FL-compatible cable",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/pulse-electronics/ANTX100P011B24003/9360397",
+    "Stock_snapshot": "117",
+    "Cache_age_at_research": "4 days",
+    "Approx_unit_EUR_ex_VAT": "1.50",
+    "Notes": "2.2dBi peak per manufacturer; within WROOM-1U recommended <=2.33dBi gain. Antenna-type/integration review still required. 39x10x0.55mm, keep >=10mm from metal. Custom variants only; XIAO includes antenna.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/pulse-electronics/ANTX100P011B24003/9360397",
+    "Research_date": "2026-10-31"
+  },
+  "TPS63802DLAR": {
+    "Description": "Adjustable 2A buck-boost IC, DLA 10 pin",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/texas-instruments/TPS63802DLAR/10715525",
+    "Stock_snapshot": "16848",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "2.99",
+    "Notes": "Package DLAR, not a pin-compatible LDO swap. Output set to 3.3108V nominal.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/texas-instruments/TPS63802DLAR/10715525",
+    "Research_date": "2026-10-31"
+  },
+  "SRP4020TA-R47M": {
+    "Description": "Bourns 470nH shielded power inductor",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/bourns-inc/SRP4020TA-R47M/4901013",
+    "Stock_snapshot": "15499",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.92",
+    "Notes": "8A RMS / 12A saturation at 20% drop; use local custom footprint.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/bourns-inc/SRP4020TA-R47M/4901013",
+    "Research_date": "2026-10-31"
+  },
+  "BQ24074RGTR": {
+    "Description": "1S charger with power path",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/texas-instruments/BQ24074RGTR/2047269",
+    "Stock_snapshot": "7628",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "2.08",
+    "Notes": "R2 about103mA nominal programmed charge; JP2 OPEN/DNP disables charging until actual battery, temperature and timer qualification.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/texas-instruments/BQ24074RGTR/2047269",
+    "Research_date": "2026-10-31"
+  },
+  "MAX17048G+T10": {
+    "Description": "1-cell battery fuel gauge",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/analog-devices-inc-maxim-integrated/MAX17048G-T10/3758921",
+    "Stock_snapshot": "22795 global",
+    "Cache_age_at_research": "today",
+    "Approx_unit_EUR_ex_VAT": "4.05",
+    "Notes": "TDFN-8 EP0.8x1.2 package. Estimate SOC; does not replace battery protection.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX17048G-T10/3758921",
+    "Research_date": "2026-10-31"
+  },
+  "103AT-2": {
+    "Description": "10k beta3435 NTC, external cell-mounted",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/semitec-usa-corp/103AT-2/16579059",
+    "Stock_snapshot": "6369",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.58",
+    "Notes": "Custom variants. Nominal charger temperature limits need adapting to selected pack; charging currently disabled.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/semitec-usa-corp/103AT-2/16579059",
+    "Research_date": "2026-10-31"
+  },
+  "DM3AT-SF-PEJM5": {
+    "Description": "Hirose push-push microSD socket",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/hirose-electric-co-ltd/DM3AT-SF-PEJM5/2533565",
+    "Stock_snapshot": "26462",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "3.04",
+    "Notes": "Socket only; card purchased separately.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/hirose-electric-co-ltd/DM3AT-SF-PEJM5/2533565",
+    "Research_date": "2026-10-31"
+  },
+  "USB4105-GF-A": {
+    "Description": "GCT USB-C USB2.0 receptacle",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/gct/USB4105-GF-A/11198441",
+    "Stock_snapshot": "84814 global DigiKey",
+    "Cache_age_at_research": "yesterday",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "Exact MPN rechecked in R2; global USD0.80 cached listing. EUR price not recorded. Connector/board-edge clearance still needs layout review.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/gct/USB4105-GF-A/11198441",
+    "Research_date": "2026-10-31"
+  },
+  "USBLC6-2SC6": {
+    "Description": "ST USB ESD array, SOT23-6",
+    "Supplier_URL": "https://www.mouser.fi/en/ProductDetail/STMicroelectronics/USBLC6-2SC6?qs=po45yt2pPpu%2FhNIlwQdTlg%3D%3D",
+    "Stock_snapshot": "89301",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.421",
+    "Notes": "Use Mouser stock; DigiKey Finland snapshot showed zero.",
+    "Evidence_URL": "https://www.mouser.fi/en/ProductDetail/STMicroelectronics/USBLC6-2SC6?qs=po45yt2pPpu%2FhNIlwQdTlg%3D%3D",
+    "Research_date": "2026-10-31"
+  },
+  "TPD1E0B04DPYR": {
+    "Description": "Low-capacitance GNSS RF ESD, DPY",
+    "Supplier_URL": "https://www.mouser.fi/en/ProductDetail/Texas-Instruments/TPD1E0B04DPYR?qs=%2FP2Ij7fVdhFnd1cm2DaT7Q%3D%3D",
+    "Stock_snapshot": "31687",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "Use Mouser, not DigiKey backorder. DPY maximum capacitance 0.18pF.",
+    "Evidence_URL": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPD1E0B04DPYR?qs=%2FP2Ij7fVdhFnd1cm2DaT7Q%3D%3D",
+    "Research_date": "2026-10-31"
+  },
+  "U.FL-R-SMT-1(10)": {
+    "Description": "Hirose U.FL surface mount RF socket",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/hirose-electric-co-ltd/U-FL-R-SMT-1-10/2391570",
+    "Stock_snapshot": "409064",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "1.43",
+    "Notes": "MAX antenna connection. U.FL/MHF1, not MHF4.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/hirose-electric-co-ltd/U-FL-R-SMT-1-10/2391570",
+    "Research_date": "2026-10-31"
+  },
+  "BLM18PG600SN1D": {
+    "Description": "0603 ferrite bead, 60ohm at 100MHz",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/murata-electronics/BLM18PG600SN1D/584247",
+    "Stock_snapshot": "292993",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "GNSS supply filtering; low DCR required.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/murata-electronics/BLM18PG600SN1D/584247",
+    "Research_date": "2026-10-31"
+  },
+  "CC0603KRX7R8BB104": {
+    "Description": "100nF 25V X7R 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/CC0603KRX7R8BB104/2103079",
+    "Stock_snapshot": "1698147",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R8BB104/2103079",
+    "Research_date": "2026-10-31"
+  },
+  "GRM219R71E105KA88D": {
+    "Description": "1uF 25V X7R 0805",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/murata-electronics/GRM219R71E105KA88D/3586295",
+    "Stock_snapshot": "218263",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.22",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/murata-electronics/GRM219R71E105KA88D/3586295",
+    "Research_date": "2026-10-31"
+  },
+  "C0805X475K4RACTU": {
+    "Description": "4.7uF 16V X7R 0805",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/kemet/C0805X475K4RACTU/7427592",
+    "Stock_snapshot": "6167",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "Effective capacitance under DC bias must be checked.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/kemet/C0805X475K4RACTU/7427592",
+    "Research_date": "2026-10-31"
+  },
+  "CC0805KRX5R7BB106": {
+    "Description": "10uF 16V X5R 0805",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/CC0805KRX5R7BB106/7164386",
+    "Stock_snapshot": "513688",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.55",
+    "Notes": "Two input caps on TPS63802. Nominal capacitance is not effective capacitance.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/yageo/CC0805KRX5R7BB106/7164386",
+    "Research_date": "2026-10-31"
+  },
+  "C3216X5R1C226M160AB": {
+    "Description": "22uF 16V X5R 1206",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/tdk/C3216X5R1C226M160AB/2444042",
+    "Stock_snapshot": "30098 (TDK distributor inventory)",
+    "Cache_age_at_research": "2026-09-08",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "R2: C12 BAT and C16/C17 buck-boost output. Effective capacitance/bias and transients require qualification.",
+    "Evidence_URL": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X5R1C226M160AB",
+    "Research_date": "2026-10-31"
+  },
+  "CRCW06035K10FKEA": {
+    "Description": "5.1k 1% 0603 USB-C CC resistor",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/vishay-dale/CRCW06035K10FKEA/1174748",
+    "Stock_snapshot": "137891 global",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.in/en/products/detail/vishay-dale/CRCW06035K10FKEA/1174748",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-0710KL": {
+    "Description": "10k 1% 0603",
+    "Supplier_URL": "https://www.mouser.fi/en/ProductDetail/603-RC0603FR-0710KL",
+    "Stock_snapshot": "2782034",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "Use Mouser; DigiKey listing snapshot showed zero.",
+    "Evidence_URL": "https://www.mouser.com/en/ProductDetail/603-RC0603FR-0710KL",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-07100KL": {
+    "Description": "100k 1% 0603",
+    "Supplier_URL": "https://www.mouser.fi/en/ProductDetail/YAGEO/RC0603FR-07100KL?qs=e1ok2LiJcmaihem8Va5%2Fsw%3D%3D",
+    "Stock_snapshot": "5016098",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "0.086",
+    "Notes": "Use Mouser; DigiKey listing snapshot showed zero.",
+    "Evidence_URL": "https://www.mouser.fi/en/ProductDetail/YAGEO/RC0603FR-07100KL?qs=e1ok2LiJcmaihem8Va5%2Fsw%3D%3D",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-0733RL": {
+    "Description": "33ohm 1% 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-0733RL/730105",
+    "Stock_snapshot": "393825",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.ca/en/products/detail/yageo/RC0603FR-0733RL/730105",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-073K09L": {
+    "Description": "3.09k 1% 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-073K09L/727123",
+    "Stock_snapshot": "67060",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/yageo/RC0603FR-073K09L/727123",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-078K87L": {
+    "Description": "8.87k 1% 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-078K87L/727394",
+    "Stock_snapshot": "28435",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.ca/en/products/detail/yageo/RC0603FR-078K87L/727394",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-07511KL": {
+    "Description": "511k 1% 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-07511KL/727288",
+    "Stock_snapshot": "76127",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/yageo/RC0603FR-07511KL/727288",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-0790K9L": {
+    "Description": "90.9k 1% 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-0790K9L/727424",
+    "Stock_snapshot": "94092",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "DigiKey; Mouser snapshot was backordered.",
+    "Evidence_URL": "https://www.digikey.in/en/products/detail/yageo/RC0603FR-0790K9L/727424",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-074K7L": {
+    "Description": "4.7k 1% 0603",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-074K7L/727212",
+    "Stock_snapshot": "3837288",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.09",
+    "Notes": "",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-074K7L/727212",
+    "Research_date": "2026-10-31"
+  },
+  "TL3305AF160QG": {
+    "Description": "E-Switch tactile button",
+    "Supplier_URL": "https://www.mouser.fi/en/ProductDetail/E-Switch/TL3305AF160QG?qs=UrFqKgNWc7RTylqwItwDfw%3D%3D",
+    "Stock_snapshot": "14132",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "",
+    "Evidence_URL": "https://www.mouser.com/en/ProductDetail/E-Switch/TL3305AF160QG?qs=UrFqKgNWc7RTylqwItwDfw%3D%3D",
+    "Research_date": "2026-10-31"
+  },
+  "61300211121": {
+    "Description": "Wurth 2-pin 2.54mm vertical header",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823",
+    "Stock_snapshot": "443932",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "JP1 power enable fitted; JP2 charge-enable DNP.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823",
+    "Research_date": "2026-10-31"
+  },
+  "B3B-PH-K-S(LF)(SN)": {
+    "Description": "JST PH 3-pin vertical battery header",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/B3B-PH-K-S/926612",
+    "Stock_snapshot": "42402",
+    "Cache_age_at_research": "yesterday",
+    "Approx_unit_EUR_ex_VAT": "0.14",
+    "Notes": "Distributor shortened MPN B3B-PH-K-S. Pin1 protected BAT+, pin2 GND, pin3 NTC. Needs custom harness.",
+    "Evidence_URL": "https://www.digikey.fi/en/product-highlight/j/jst/ph-series-connectors",
+    "Research_date": "2026-10-31"
+  },
+  "B2B-PH-K-S(LF)(SN)": {
+    "Description": "JST PH 2-pin vertical battery header",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/B2B-PH-K-S/926611",
+    "Stock_snapshot": "368057",
+    "Cache_age_at_research": "yesterday",
+    "Approx_unit_EUR_ex_VAT": "0.11",
+    "Notes": "Hybrid. Pin1 BAT+, pin2 GND; verify actual battery polarity.",
+    "Evidence_URL": "https://www.digikey.fi/en/product-highlight/j/jst/ph-series-connectors",
+    "Research_date": "2026-10-31"
+  },
+  "SSW-107-01-T-S": {
+    "Description": "Samtec 7-way female socket, 2.54mm",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/samtec-inc/SSW-107-01-T-S/1112298",
+    "Stock_snapshot": "289",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "1.01",
+    "Notes": "Two required for socketed XIAO. Mechanical overlay still to be confirmed.",
+    "Evidence_URL": "https://www.digikey.de/en/products/detail/samtec-inc/SSW-107-01-T-S/1112298",
+    "Research_date": "2026-10-31"
+  },
+  "TSW-107-07-T-S": {
+    "Description": "Samtec 7-way male header, 2.54mm",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/samtec-inc/TSW-107-07-T-S/1101617",
+    "Stock_snapshot": "640",
+    "Cache_age_at_research": "cached; age not retained",
+    "Approx_unit_EUR_ex_VAT": "0.71",
+    "Notes": "Two required if XIAO arrives without fitted headers.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/samtec-inc/TSW-107-07-T-S/1101617",
+    "Research_date": "2026-10-31"
+  },
+  "SPC02SYAN": {
+    "Description": "Sullins 2-pin 2.54mm shunt",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375",
+    "Stock_snapshot": "757926",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "0.09",
+    "Notes": "One for JP1. Leave charging JP2 unpopulated/unshorted.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375",
+    "Research_date": "2026-10-31"
+  },
+  "PHR-3": {
+    "Description": "JST PH 3-way battery mating housing",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/PHR-3/527357",
+    "Stock_snapshot": "26986",
+    "Cache_age_at_research": "2 weeks",
+    "Approx_unit_EUR_ex_VAT": "0.09",
+    "Notes": "Housing only; populate with pre-crimp leads or contacts.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/PHR-3/527357",
+    "Research_date": "2026-10-31"
+  },
+  "PHR-2": {
+    "Description": "JST PH 2-way battery mating housing",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/PHR-2/608607",
+    "Stock_snapshot": "712351",
+    "Cache_age_at_research": "2 months",
+    "Approx_unit_EUR_ex_VAT": "0.09",
+    "Notes": "Hybrid only; a compatible correctly polarized battery plug can substitute.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/PHR-2/608607",
+    "Research_date": "2026-10-31"
+  },
+  "ASPHSPH24K305": {
+    "Description": "JST PH pre-crimped 24AWG 305mm lead",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/jst-sales-america-inc/ASPHSPH24K305/6009459",
+    "Stock_snapshot": "53844 global",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "Cut to needed length; two socket ends. Red sleeves/labels on positive lead. Custom battery harness depends on chosen pack.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K305/6009459",
+    "Research_date": "2026-10-31"
+  },
+  "109100021": {
+    "Description": "Seeed L76K complete GNSS board, alternative only",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/seeed-technology-co-ltd/109100021/22469664",
+    "Stock_snapshot": "12 (DigiKey SI); 45 global category",
+    "Cache_age_at_research": "2 days / today",
+    "Approx_unit_EUR_ex_VAT": "14.36",
+    "Notes": "Not fitted to these three PCB variants. Includes active GNSS antenna/cable; do not combine with passive FXP611 by assumption.",
+    "Evidence_URL": "https://www.digikey.si/en/products/detail/seeed-technology-co-ltd/109100021/22469664",
+    "Research_date": "2026-10-31"
+  },
+  "21834": {
+    "Description": "SparkFun SAM-M10Q breakout, alternative prototype",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/sparkfun-electronics/21834/18735208",
+    "Stock_snapshot": "274 (DigiKey IE)",
+    "Cache_age_at_research": "last week",
+    "Approx_unit_EUR_ex_VAT": "45.22",
+    "Notes": "Alternative to bare SAM, not required in PCB BOM. Integrated patch antenna.",
+    "Evidence_URL": "https://www.digikey.ie/en/products/detail/sparkfun-electronics/21834/18735208",
+    "Research_date": "2026-10-31"
+  },
+  "18037": {
+    "Description": "SparkFun MAX-M10S breakout, alternative prototype",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/sparkfun-electronics/18037/16719314",
+    "Stock_snapshot": "Listed in stock during research",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "40.34",
+    "Notes": "Alternative to bare MAX. SMA/active-antenna arrangement differs from custom U.FL passive design.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/detail/sparkfun-electronics/18037/16719314",
+    "Research_date": "2026-10-31"
+  },
+  "SDCE/32GB": {
+    "Description": "Kingston High Endurance 32GB microSDHC card",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/kingston-technology/SDCE-32GB/26598480",
+    "Stock_snapshot": "245 DigiKey IE; >50 TopPC Finland",
+    "Cache_age_at_research": "3 days / last week",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "Optional new card; reusing a known-good 3.3V microSDHC card is cheaper. FAT32 / SPI firmware required. Card write-current transients must be measured. Finnish retail example EUR43.42 incl VAT; distributor price was higher.",
+    "Evidence_URL": "https://www.toppc.fi/c/57-muistikortit/281166-kingston-endurance-microsdhc-32gb-class-10-uhs-i-u1",
+    "Research_date": "2026-10-31"
+  },
+  "TPD2EUSB30ADRTR": {
+    "Description": "Two USB data-line ESD clamps, no VBUS pin, DRT-3",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/texas-instruments/TPD2EUSB30ADRTR/2520830",
+    "Stock_snapshot": "73017 DigiKey FI category; 88493 Mouser FI",
+    "Cache_age_at_research": "last month",
+    "Approx_unit_EUR_ex_VAT": "0.89",
+    "Notes": "New R2 U2. Pin1 D+, pin2 D-, pin3 GND; 3.6V standoff; 0.7pF typical. No VBUS protection.",
+    "Evidence_URL": "https://www.digikey.fi/en/products/base-product/texas-instruments/296/TPD2EUSB30/75337",
+    "Research_date": "2026-10-31"
+  },
+  "RC0603FR-078K66L": {
+    "Description": "8.66k 1% 0603 ISET resistor",
+    "Supplier_URL": "https://www.digikey.fi/en/products/detail/yageo/RC0603FR-078K66L/727393",
+    "Stock_snapshot": "140832 global DigiKey",
+    "Cache_age_at_research": "2 weeks",
+    "Approx_unit_EUR_ex_VAT": "",
+    "Notes": "New R2 R13; remains below 8.9k including 1% and a conservative 100ppm/C corner.",
+    "Evidence_URL": "https://www.digikey.com/en/products/detail/yageo/RC0603FR-078K66L/727393",
+    "Research_date": "2026-10-31"
+  }
+}

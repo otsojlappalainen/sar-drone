@@ -1,0 +1,5 @@
+PASS: 37 functional nets match the intended pin manifest.
+PASS: all 227 component pins are connected or explicitly marked no-connect (38).
+PASS: 55 PCB symbols match footprint pad-number sets.
+External battery and thermistor are shown separately and excluded from the PCB.
+Net and pad-number checks do not validate dimensions, physical RF layout, thermal behavior or firmware.

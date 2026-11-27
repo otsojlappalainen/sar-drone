@@ -1,0 +1,33 @@
+stderr Warning: can't find the initialization file spinit.
+stdout ******
+stdout ** ngspice-46 shared library
+stdout ** Creation Date: Aug 29 2026   10:57:41
+stdout ******
+stdout ******
+stdout ** ngspice-46 : Circuit level simulation program
+stdout ** Compiled with KLU Direct Linear Solver
+stdout ** The U. C. Berkeley CAD Group
+stdout ** Copyright 1985-1994, Regents of the University of California.
+stdout ** Copyright 2001-2025, The ngspice team.
+stdout ** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+stdout ** Please file your bug-reports at https://ngspice.sourceforge.io/bugrep.html
+stdout ** Creation Date: Aug 29 2026   10:57:41
+stdout ******
+stderr codemodel: too many args.
+stderr codemodel: too many args.
+stderr codemodel: too many args.
+stderr codemodel: too many args.
+stderr codemodel: too many args.
+stderr codemodel: too many args.
+stderr codemodel: too many args.
+stdout Note: gnd in a subcircuit is not set to 0 automatically
+stdout Note: Compatibility modes selected: ps a
+stdout Circuit: tps63802 original ti model standalone converter check
+Prepare Deck
+Parse
+stderr Error on line 651 or its substitute:
+stderr a.xreg.x_u_ea_s1.as_u_ea_s1 %gd xreg.sdwn_b 0 %gd xreg.u_ea_ss 0 xreg.x_u_ea_s1:a_u_ea_s1
+stderr MIF-ERROR - unable to find definition of model xreg.x_u_ea_s1:a_u_ea_s1
+stderr Error: circuit not parsed.
+stderr Error: no such function as i,
+stderr or i(Lpower) is not available.

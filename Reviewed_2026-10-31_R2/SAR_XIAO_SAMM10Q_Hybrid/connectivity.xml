@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\study\sar_drone\Reviewed_2026-10-31_R2\SAR_XIAO_SAMM10Q_Hybrid\SAR_XIAO_SAMM10Q_Hybrid.kicad_sch</source>
+    <date>2026-10-31T20:24:50</date>
+    <tool>Eeschema 10.0.7</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SAR logger / XIAO carrier</title>
+        <company/>
+        <rev>R2</rev>
+        <date>2026-10-31</date>
+        <source>SAR_XIAO_SAMM10Q_Hybrid.kicad_sch</source>
+        <comment number="1" value="Reviewed schematic draft R2; unrouted PCB; see audit for open tests"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/">
+      <title_block>
+        <title>SAM-M10Q / integrated patch antenna</title>
+        <company/>
+        <rev>R2</rev>
+        <date>2026-10-31</date>
+        <source>GNSS.kicad_sch</source>
+        <comment number="1" value="Reviewed schematic draft R2; unrouted PCB; see audit for open tests"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C101">
+      <value>100nF 25V X7R</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:C_0603_1608Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">100nF</field>
+        <field name="MPN">CC0603KRX7R8BB104</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="100nF"/>
+      <property name="MPN" value="CC0603KRX7R8BB104"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f5136a4b-02d9-41a3-b4bf-631e32795c4e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>10uF 16V X5R</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">10uF</field>
+        <field name="MPN">CC0805KRX5R7BB106</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="10uF"/>
+      <property name="MPN" value="CC0805KRX5R7BB106"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b47c5792-17c5-4f7b-9bdd-132308a97020</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Protected LiPo</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical</footprint>
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="MPN">B2B-PH-K-S(LF)(SN)</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="BAT2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="B2B-PH-K-S(LF)(SN)"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>436cbfc1-12eb-418f-9fff-3864c07f4010</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>microSD</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:microSD_HC_Hirose_DM3AT-SF-PEJM5</footprint>
+      <fields>
+        <field name="MPN">DM3AT-SF-PEJM5</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:microSD_HC_Hirose_DM3AT-SF-PEJM5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="MicroSD_Logger" description=""/>
+      <property name="MPN" value="DM3AT-SF-PEJM5"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3bce9c68-b622-45b1-8d03-6c2fd71afb1f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="SH"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>Wires to XIAO BAT pads</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm</footprint>
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="BAT2" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9438992b-b224-4aea-9457-36d1d77d30ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R101">
+      <value>10k 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea922822-6457-4082-ac2c-7fcde44c86cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R102">
+      <value>10k 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8b19684-8c51-46ca-b168-4d5f827ea59f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R103">
+      <value>10k 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94c8e4c9-729d-404e-9c09-d44cc8d88f24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R104">
+      <value>10k 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9252c30-e25e-463b-be9a-491219447d86</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R105">
+      <value>10k 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>35c56af7-85eb-4e71-a6c4-bf7527290fac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>Seeed XIAO ESP32-S3</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:XIAO-ESP32-S3-DIP</footprint>
+      <datasheet>https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</datasheet>
+      <fields>
+        <field name="MPN">113991114</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:XIAO-ESP32-S3-DIP</field>
+        <field name="Datasheet">https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="XIAO_Module" description=""/>
+      <property name="MPN" value="113991114"/>
+      <property name="Sheetname" value="SAR_XIAO_SAMM10Q_Hybrid"/>
+      <property name="Sheetfile" value="SAR_XIAO_SAMM10Q_Hybrid.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d52740b1-1a3f-491c-a62e-e90639fd3710</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C30">
+      <value>1uF 25V X7R</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">1uF</field>
+        <field name="MPN">GRM219R71E105KA88D</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="1uF"/>
+      <property name="MPN" value="GRM219R71E105KA88D"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/"/>
+      <tstamps>2ae00c47-72a3-4f50-9e27-cecd73c20da2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C31">
+      <value>100nF 25V X7R</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:C_0603_1608Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">100nF</field>
+        <field name="MPN">CC0603KRX7R8BB104</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="100nF"/>
+      <property name="MPN" value="CC0603KRX7R8BB104"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/"/>
+      <tstamps>ab314e35-2ddb-444f-8d99-981633658180</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB1">
+      <value>BLM18PG600SN1D / 60R@100MHz</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:L_0603_1608Metric</footprint>
+      <description>Ferrite bead</description>
+      <fields>
+        <field name="MPN">BLM18PG600SN1D</field>
+        <field name="Name">60R @ 100MHz</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:L_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite bead</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="FerriteBead" description="Ferrite bead"/>
+      <property name="MPN" value="BLM18PG600SN1D"/>
+      <property name="Name" value="60R @ 100MHz"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="L ferrite bead inductor filter"/>
+      <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/"/>
+      <tstamps>20ff6afc-63a4-41c0-91db-2a8698895717</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>33R 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">33R</field>
+        <field name="MPN">RC0603FR-0733RL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="33R"/>
+      <property name="MPN" value="RC0603FR-0733RL"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/"/>
+      <tstamps>53c40f5e-ebd6-41cf-b063-99bb22aee15b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>33R 1%</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">33R</field>
+        <field name="MPN">RC0603FR-0733RL</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="R" description="Resistor"/>
+      <property name="Nominal" value="33R"/>
+      <property name="MPN" value="RC0603FR-0733RL"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/"/>
+      <tstamps>78880175-7bd3-4197-b6fc-ddb7430548cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>SAM-M10Q-00B</value>
+      <footprint>SAR_XIAO_SAMM10Q_Hybrid:ublox_SAM-M8Q</footprint>
+      <datasheet>https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</datasheet>
+      <fields>
+        <field name="MPN">SAM-M10Q-00B</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:ublox_SAM-M8Q</field>
+        <field name="Datasheet">https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_XIAO_SAMM10Q_Hybrid" part="SAM_M10Q" description=""/>
+      <property name="MPN" value="SAM-M10Q-00B"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/813c1c9f-91de-4849-b62f-c6489e1492f0/"/>
+      <tstamps>b43755bd-d2b0-4985-933b-346dc2f8cc01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="17"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="20"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="12"/>
+            <pin num="18"/>
+            <pin num="19"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="BAT2">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="FerriteBead">
+      <description>Ferrite bead</description>
+      <footprints>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>*Ferrite*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite bead</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="MicroSD_Logger">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MicroSD_Logger</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:microSD_HC_Hirose_DM3AT-SF-PEJM5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DAT2" type="bidirectional"/>
+        <pin num="2" name="CS" type="input"/>
+        <pin num="3" name="MOSI" type="input"/>
+        <pin num="4" name="VDD" type="power_in"/>
+        <pin num="5" name="SCK" type="input"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="MISO" type="output"/>
+        <pin num="8" name="DAT1" type="bidirectional"/>
+        <pin num="9" name="DET_B" type="passive"/>
+        <pin num="10" name="DET_A" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="SAM_M10Q">
+      <docs>https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SAM_M10Q</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:ublox_SAM-M8Q</field>
+        <field name="Datasheet">https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="V_IO" type="power_in"/>
+        <pin num="3" name="V_BCKP" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="TIMEPULSE" type="output"/>
+        <pin num="8" name="SAFEBOOT_N" type="input"/>
+        <pin num="9" name="SDA" type="bidirectional"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="GND" type="power_in"/>
+        <pin num="12" name="SCL" type="input"/>
+        <pin num="13" name="TXD" type="output"/>
+        <pin num="14" name="RXD" type="input"/>
+        <pin num="15" name="GND" type="power_in"/>
+        <pin num="16" name="GND" type="power_in"/>
+        <pin num="17" name="VCC" type="power_in"/>
+        <pin num="18" name="RESET_N" type="input"/>
+        <pin num="19" name="EXTINT" type="input"/>
+        <pin num="20" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_XIAO_SAMM10Q_Hybrid" part="XIAO_Module">
+      <docs>https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">XIAO_Module</field>
+        <field name="Footprint">SAR_XIAO_SAMM10Q_Hybrid:XIAO-ESP32-S3-DIP</field>
+        <field name="Datasheet">https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="D0_/_GPIO1_/_SD_CS" type="bidirectional"/>
+        <pin num="2" name="D1_/_GPIO2" type="bidirectional"/>
+        <pin num="3" name="D2_/_GPIO3" type="bidirectional"/>
+        <pin num="4" name="D3_/_GPIO4" type="bidirectional"/>
+        <pin num="5" name="D4_/_GPIO5_/_SDA" type="bidirectional"/>
+        <pin num="6" name="D5_/_GPIO6_/_SCL" type="bidirectional"/>
+        <pin num="7" name="D6_/_GPIO43_/_TX" type="bidirectional"/>
+        <pin num="8" name="D7_/_GPIO44_/_RX" type="bidirectional"/>
+        <pin num="9" name="D8_/_GPIO7_/_SCK" type="bidirectional"/>
+        <pin num="10" name="D9_/_GPIO8_/_MISO" type="bidirectional"/>
+        <pin num="11" name="D10_/_GPIO9_/_MOSI" type="bidirectional"/>
+        <pin num="12" name="3V3_OUT" type="power_out"/>
+        <pin num="13" name="GND" type="power_in"/>
+        <pin num="14" name="USB_5V" type="power_out"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="SAR_XIAO_SAMM10Q_Hybrid">
+      <uri>${KIPRJMOD}/libraries/SAR_XIAO_SAMM10Q_Hybrid.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="J3" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="R101" pin="1" pintype="passive"/>
+      <node ref="R102" pin="1" pintype="passive"/>
+      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="R105" pin="2" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="3V3_OUT_12" pintype="power_out"/>
+    </net>
+    <net code="2" name="/GNSS / SAM-M10Q/GNSS_TO_MCU_PIN" class="Default">
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="U5" pin="13" pinfunction="TXD_13" pintype="output"/>
+    </net>
+    <net code="3" name="/GNSS / SAM-M10Q/MCU_TO_GNSS_PIN" class="Default">
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="U5" pin="14" pinfunction="RXD_14" pintype="input"/>
+    </net>
+    <net code="4" name="/SD_DAT1" class="Default">
+      <node ref="J3" pin="8" pinfunction="DAT1_8" pintype="bidirectional"/>
+      <node ref="R104" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/SD_DAT2" class="Default">
+      <node ref="J3" pin="1" pinfunction="DAT2_1" pintype="bidirectional"/>
+      <node ref="R105" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="GND" class="Default">
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="C31" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="GND_6" pintype="power_in"/>
+      <node ref="J3" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="GND_13" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U5" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U5" pin="11" pinfunction="GND_11" pintype="power_in"/>
+      <node ref="U5" pin="15" pinfunction="GND_15" pintype="power_in"/>
+      <node ref="U5" pin="16" pinfunction="GND_16" pintype="power_in"/>
+      <node ref="U5" pin="20" pinfunction="GND_20" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U5" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U5" pin="6" pinfunction="GND_6" pintype="power_in"/>
+    </net>
+    <net code="7" name="GNSS_3V3" class="Default">
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="U5" pin="17" pinfunction="VCC_17" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="V_IO_2" pintype="power_in"/>
+    </net>
+    <net code="8" name="GNSS_TO_MCU" class="Default">
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="D7_/_GPIO44_/_RX_8" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="MCU_TO_GNSS" class="Default">
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="D6_/_GPIO43_/_TX_7" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="SD_CS" class="Default">
+      <node ref="J3" pin="2" pinfunction="CS_2" pintype="input"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="D0_/_GPIO1_/_SD_CS_1" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="SD_MISO" class="Default">
+      <node ref="J3" pin="7" pinfunction="MISO_7" pintype="output"/>
+      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="D9_/_GPIO8_/_MISO_10" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="SD_MOSI" class="Default">
+      <node ref="J3" pin="3" pinfunction="MOSI_3" pintype="input"/>
+      <node ref="R101" pin="2" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="D10_/_GPIO9_/_MOSI_11" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="SD_SCK" class="Default">
+      <node ref="J3" pin="5" pinfunction="SCK_5" pintype="input"/>
+      <node ref="U1" pin="9" pinfunction="D8_/_GPIO7_/_SCK_9" pintype="bidirectional"/>
+    </net>
+    <net code="14" name="VBAT" class="Default">
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="15" name="unconnected-(J3-DET_A-Pad10)" class="Default">
+      <node ref="J3" pin="10" pinfunction="DET_A_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(J3-DET_B-Pad9)" class="Default">
+      <node ref="J3" pin="9" pinfunction="DET_B_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(U1-D1_{slash}_GPIO2-Pad2)" class="Default">
+      <node ref="U1" pin="2" pinfunction="D1_/_GPIO2_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(U1-D2_{slash}_GPIO3-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="D2_/_GPIO3_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(U1-D3_{slash}_GPIO4-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="D3_/_GPIO4_4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(U1-D4_{slash}_GPIO5_{slash}_SDA-Pad5)" class="Default">
+      <node ref="U1" pin="5" pinfunction="D4_/_GPIO5_/_SDA_5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(U1-D5_{slash}_GPIO6_{slash}_SCL-Pad6)" class="Default">
+      <node ref="U1" pin="6" pinfunction="D5_/_GPIO6_/_SCL_6" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(U1-USB_5V-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="USB_5V_14" pintype="power_out+no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(U5-EXTINT-Pad19)" class="Default">
+      <node ref="U5" pin="19" pinfunction="EXTINT_19" pintype="input+no_connect"/>
+    </net>
+    <net code="24" name="unconnected-(U5-RESET_N-Pad18)" class="Default">
+      <node ref="U5" pin="18" pinfunction="RESET_N_18" pintype="input+no_connect"/>
+    </net>
+    <net code="25" name="unconnected-(U5-SAFEBOOT_N-Pad8)" class="Default">
+      <node ref="U5" pin="8" pinfunction="SAFEBOOT_N_8" pintype="input+no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(U5-SCL-Pad12)" class="Default">
+      <node ref="U5" pin="12" pinfunction="SCL_12" pintype="input+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(U5-SDA-Pad9)" class="Default">
+      <node ref="U5" pin="9" pinfunction="SDA_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(U5-TIMEPULSE-Pad7)" class="Default">
+      <node ref="U5" pin="7" pinfunction="TIMEPULSE_7" pintype="output+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(U5-V_BCKP-Pad3)" class="Default">
+      <node ref="U5" pin="3" pinfunction="V_BCKP_3" pintype="power_in+no_connect"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,46 @@
+# Private captures & runtime logs (contain GPS coordinates & local MACs)
+**/logs/
+**/captures/
+**/backups/
+*.jsonl
+*.log
+
+# Build outputs, environments, caches
+**/build/
+**/.venv/
+**/__pycache__/
+**/node_modules/
+*.bin
+*.elf
+*.map
+*.pyc
+
+# Downloaded archives, reference datasheets, temporary/scratch workspaces
+*.zip
+tmp/
+output/
+.presentation-build/
+reference_libraries/
+202003751_XIAO ESP32S3_v1.4_SCH_260226.pdf.pdf
+XIAO_ESP32S3_Sense_Pinout.xlsx
+
+# Older exploratory drafts, reviews, and scratch generator scripts (not needed to set up)
+Reviews/
+Explanations/
+Presentation/
+Redesign_2026-10-31/
+M10Q_Schematic_Only/
+SAR_Custom_Full/
+SAR_Custom_Stocked/
+SAR_MAXM10S/
+SAR_MAXM10S_Sensors/
+SAR_Minimal/
+SAR_Minimal_LDO/
+SAR_Minimal_LDO_Readable/
+SAR_Prototype/
+SAR_Prototype_Minimal/
+SAR_SAM_M10Q_R2_Group/
+SAR_XIAO_Carrier/
+wifi_monitor/
+/*.py
+Variant_design_notes.txt

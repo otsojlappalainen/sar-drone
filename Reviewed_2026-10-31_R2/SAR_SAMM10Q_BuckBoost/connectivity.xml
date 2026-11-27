@@ -1,0 +1,2585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\study\sar_drone\Reviewed_2026-10-31_R2\SAR_SAMM10Q_BuckBoost\SAR_SAMM10Q_BuckBoost.kicad_sch</source>
+    <date>2026-10-31T20:39:08</date>
+    <tool>Eeschema 10.0.7</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SAR logger / custom ESP32-S3</title>
+        <company/>
+        <rev>R2</rev>
+        <date>2026-10-31</date>
+        <source>SAR_SAMM10Q_BuckBoost.kicad_sch</source>
+        <comment number="1" value="Reviewed schematic draft R2; unrouted PCB; see audit for open tests"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/">
+      <title_block>
+        <title>USB / protected LiPo / buck-boost / battery gauge</title>
+        <company/>
+        <rev>R2</rev>
+        <date>2026-10-31</date>
+        <source>Power.kicad_sch</source>
+        <comment number="1" value="Reviewed schematic draft R2; unrouted PCB; see audit for open tests"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/">
+      <title_block>
+        <title>SAM-M10Q / integrated patch antenna</title>
+        <company/>
+        <rev>R2</rev>
+        <date>2026-10-31</date>
+        <source>GNSS.kicad_sch</source>
+        <comment number="1" value="Reviewed schematic draft R2; unrouted PCB; see audit for open tests"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1uF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">1uF</field>
+        <field name="MPN">GRM219R71E105KA88D</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="1uF"/>
+      <property name="MPN" value="GRM219R71E105KA88D"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ed0b755-17ca-4ac5-bb25-462bbc446271</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>10uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">10uF</field>
+        <field name="MPN">CC0805KRX5R7BB106</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="10uF"/>
+      <property name="MPN" value="CC0805KRX5R7BB106"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e66f10f-31fd-4bc6-adbe-4c7cbd66554a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100nF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">100nF</field>
+        <field name="MPN">CC0603KRX7R8BB104</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="100nF"/>
+      <property name="MPN" value="CC0603KRX7R8BB104"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>22f755e2-a03d-4f60-9c7f-f612362ec269</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>1uF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">1uF</field>
+        <field name="MPN">GRM219R71E105KA88D</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="1uF"/>
+      <property name="MPN" value="GRM219R71E105KA88D"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60c587ea-19da-434d-889f-efb6c898962b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C101">
+      <value>100nF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">100nF</field>
+        <field name="MPN">CC0603KRX7R8BB104</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="100nF"/>
+      <property name="MPN" value="CC0603KRX7R8BB104"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>96099b5e-8aa6-49b9-8cbc-97a934ae6e72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>10uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">10uF</field>
+        <field name="MPN">CC0805KRX5R7BB106</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="10uF"/>
+      <property name="MPN" value="CC0805KRX5R7BB106"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>542d4feb-774b-4202-a06e-a332894ea839</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>USB-C</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <datasheet>https://gct.co/files/drawings/usb4105.pdf</datasheet>
+      <fields>
+        <field name="MPN">USB4105-GF-A</field>
+        <field name="Name">USB-C</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet">https://gct.co/files/drawings/usb4105.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="USB_C_GCT_16P" description=""/>
+      <property name="MPN" value="USB4105-GF-A"/>
+      <property name="Name" value="USB-C"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c713e0a-732b-4d43-86a6-b477c4c8265b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
+            <pin num="A4"/>
+            <pin num="A1"/>
+            <pin num="B4"/>
+            <pin num="B1"/>
+            <pin num="A9"/>
+            <pin num="A12"/>
+            <pin num="B9"/>
+            <pin num="B12"/>
+            <pin num="SH"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>microSD</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:microSD_HC_Hirose_DM3AT-SF-PEJM5</footprint>
+      <fields>
+        <field name="MPN">DM3AT-SF-PEJM5</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:microSD_HC_Hirose_DM3AT-SF-PEJM5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="MicroSD_Logger" description=""/>
+      <property name="MPN" value="DM3AT-SF-PEJM5"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae5c2f0b-8f20-4903-8606-759cccace95d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="SH"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>5.1k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">5.1k</field>
+        <field name="Name">5.1k</field>
+        <field name="MPN">CRCW06035K10FKEA</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="5.1k"/>
+      <property name="Name" value="5.1k"/>
+      <property name="MPN" value="CRCW06035K10FKEA"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c9da871-2c6b-4d53-ba55-e96fb9f3d59c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>5.1k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">5.1k</field>
+        <field name="Name">5.1k</field>
+        <field name="MPN">CRCW06035K10FKEA</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="5.1k"/>
+      <property name="Name" value="5.1k"/>
+      <property name="MPN" value="CRCW06035K10FKEA"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d013a3ee-bae5-4492-b577-95f1c4980343</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>33R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">33R</field>
+        <field name="MPN">RC0603FR-0733RL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="33R"/>
+      <property name="MPN" value="RC0603FR-0733RL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a7aced6-525a-4ece-8cab-29c15b89703b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>33R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">33R</field>
+        <field name="MPN">RC0603FR-0733RL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="33R"/>
+      <property name="MPN" value="RC0603FR-0733RL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6321cbe1-d5ae-4005-8d6e-b43e3af9ea2e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>73cf5513-6d11-4c99-a9a5-75f5aca09bc3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>47a224b1-5aff-41c8-a6e8-e9ffa0908778</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R101">
+      <value>10k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a108b2b6-d0cc-42e4-a5d7-d1c99f5a39f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R102">
+      <value>10k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc9b5612-f1a4-41fd-9726-885e9ecfd0d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R103">
+      <value>10k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>48f57b91-59f9-45c0-b7c6-4179daa3d117</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R104">
+      <value>10k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>92cec2b0-0f5a-491a-b4d0-d8a1cef7fa7a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R105">
+      <value>10k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="Name">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="Name" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>192b252a-f87c-4502-93d0-9cbc7bd0ea56</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>RESET</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:SW_SPST_TL3305A</footprint>
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Name">RESET</field>
+        <field name="MPN">TL3305AF160QG</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:SW_SPST_TL3305A</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Name" value="RESET"/>
+      <property name="MPN" value="TL3305AF160QG"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>400baa78-9cfa-41b4-abee-45670ab897b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>BOOT</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:SW_SPST_TL3305A</footprint>
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Name">BOOT</field>
+        <field name="MPN">TL3305AF160QG</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:SW_SPST_TL3305A</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Name" value="BOOT"/>
+      <property name="MPN" value="TL3305AF160QG"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5b2ced4-d442-4093-b5a5-2942536a3f5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-S3-WROOM-1U-N8R8</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:ESP32-S3-WROOM-1U</footprint>
+      <datasheet>https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</datasheet>
+      <fields>
+        <field name="MPN">ESP32-S3-WROOM-1U-N8R8</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:ESP32-S3-WROOM-1U</field>
+        <field name="Datasheet">https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="ESP32_S3_Logger" description=""/>
+      <property name="MPN" value="ESP32-S3-WROOM-1U-N8R8"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1b572be-7086-447d-a8a8-d64d4cffb257</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="3"/>
+            <pin num="27"/>
+            <pin num="38"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="37"/>
+            <pin num="36"/>
+            <pin num="39"/>
+            <pin num="17"/>
+            <pin num="7"/>
+            <pin num="12"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TPD2EUSB30ADRTR</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:Texas_DRT-3</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPD2EUSB30ADRTR</field>
+        <field name="Name">USB ESD / no VBUS pin</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:Texas_DRT-3</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="TPD2EUSB30A_DRT" description=""/>
+      <property name="MPN" value="TPD2EUSB30ADRTR"/>
+      <property name="Name" value="USB ESD / no VBUS pin"/>
+      <property name="Sheetname" value="SAR_SAMM10Q_BuckBoost"/>
+      <property name="Sheetfile" value="SAR_SAMM10Q_BuckBoost.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ca97fd4-45de-4abf-9285-044978e7dd5d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="BT1">
+      <value>Protected 1S LiPo / capacity TBD</value>
+      <description>Single-cell battery</description>
+      <fields>
+        <field name="Sim.Device">V</field>
+        <field name="Sim.Type">DC</field>
+        <field name="Sim.Pins">1=+ 2=-</field>
+        <field name="Name">Protected 1S LiPo / capacity TBD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Single-cell battery</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="Battery_Cell" description="Single-cell battery"/>
+      <property name="Sim.Device" value="V"/>
+      <property name="Sim.Type" value="DC"/>
+      <property name="Sim.Pins" value="1=+ 2=-"/>
+      <property name="Name" value="Protected 1S LiPo / capacity TBD"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="battery cell"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>309c234f-4068-44f3-b4a3-5b505d559887</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>1uF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">1uF</field>
+        <field name="MPN">GRM219R71E105KA88D</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="1uF"/>
+      <property name="MPN" value="GRM219R71E105KA88D"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>86f91570-f74e-471c-a449-9dfa0d9e4d4a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>4.7uF 16V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">4.7uF</field>
+        <field name="MPN">C0805X475K4RACTU</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="4.7uF"/>
+      <property name="MPN" value="C0805X475K4RACTU"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>b26f5f77-cfb9-4fc9-b77f-4c3d5aa8d001</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>22uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_1206_3216Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">22uF</field>
+        <field name="MPN">C3216X5R1C226M160AB</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="22uF"/>
+      <property name="MPN" value="C3216X5R1C226M160AB"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>b4cbdf2d-89ad-4743-a664-fa691e4fabe3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>100nF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">100nF</field>
+        <field name="MPN">CC0603KRX7R8BB104</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="100nF"/>
+      <property name="MPN" value="CC0603KRX7R8BB104"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>9788e145-7dd9-4dc6-8dc7-0133cf9b497e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>10uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">10uF</field>
+        <field name="MPN">CC0805KRX5R7BB106</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="10uF"/>
+      <property name="MPN" value="CC0805KRX5R7BB106"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>32b8d395-bebb-4427-9a69-c2c299025cff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>10uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">10uF</field>
+        <field name="MPN">CC0805KRX5R7BB106</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="10uF"/>
+      <property name="MPN" value="CC0805KRX5R7BB106"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>33b0fae0-5491-48ab-934f-ecca6361ba4b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>22uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_1206_3216Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="MPN">C3216X5R1C226M160AB</field>
+        <field name="Name">22uF</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="C3216X5R1C226M160AB"/>
+      <property name="Name" value="22uF"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>c029fde1-7735-4bd7-b422-59e6f62da3b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>22uF 16V X5R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_1206_3216Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="MPN">C3216X5R1C226M160AB</field>
+        <field name="Name">22uF</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="C3216X5R1C226M160AB"/>
+      <property name="Name" value="22uF"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>91204fbf-7180-4530-a286-2b6b22868145</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Battery + 10k NTC / custom pin order</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">B3B-PH-K-S(LF)(SN)</field>
+        <field name="Name">Protected LiPo + cell NTC</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="BAT_JST_PH3" description=""/>
+      <property name="MPN" value="B3B-PH-K-S(LF)(SN)"/>
+      <property name="Name" value="Protected LiPo + cell NTC"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>7e0085b4-e508-4190-859a-e02e82ef24b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>SYSTEM ON / shunt</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <description>Jumper, 2-pole, open</description>
+      <fields>
+        <field name="Name">SYSTEM ON</field>
+        <field name="MPN">61300211121</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Jumper, 2-pole, open</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="Jumper_2_Open" description="Jumper, 2-pole, open"/>
+      <property name="Name" value="SYSTEM ON"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="Jumper SPST"/>
+      <property name="ki_fp_filters" value="Jumper* TestPoint*2Pads* TestPoint*Bridge*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>e74b0f39-9474-4d2f-8494-3725b06ee130</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP2">
+      <value>CHARGE ENABLE / shunt</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <description>Jumper, 2-pole, open</description>
+      <fields>
+        <field name="Name">ENABLE CHARGING</field>
+        <field name="MPN">61300211121</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Jumper, 2-pole, open</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="Jumper_2_Open" description="Jumper, 2-pole, open"/>
+      <property name="Name" value="ENABLE CHARGING"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="Jumper SPST"/>
+      <property name="ki_fp_filters" value="Jumper* TestPoint*2Pads* TestPoint*Bridge*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>0098984f-9bcb-47e7-abc9-5d93afd69039</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>470nH</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:Bourns_SRP4020TA</footprint>
+      <description>Inductor</description>
+      <fields>
+        <field name="MPN">SRP4020TA-R47M</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:Bourns_SRP4020TA</field>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="L" description="Inductor"/>
+      <property name="MPN" value="SRP4020TA-R47M"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>b89769a7-cce3-45fe-9934-09afd0484615</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>100k</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">100k</field>
+        <field name="MPN">RC0603FR-07100KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="100k"/>
+      <property name="MPN" value="RC0603FR-07100KL"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>342541b9-2909-40d0-b40e-52f3d7f8f2a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>100k</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">100k</field>
+        <field name="MPN">RC0603FR-07100KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="100k"/>
+      <property name="MPN" value="RC0603FR-07100KL"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>1937de61-7765-41ce-aa42-97c0478d2535</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>3.09k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">3.09k</field>
+        <field name="Name">3.09k</field>
+        <field name="MPN">RC0603FR-073K09L</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="3.09k"/>
+      <property name="Name" value="3.09k"/>
+      <property name="MPN" value="RC0603FR-073K09L"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>e88ba3cf-3aca-4df8-887e-8c38fd91f66c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>8.66k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">8.66k</field>
+        <field name="Name">8.66k</field>
+        <field name="MPN">RC0603FR-078K66L</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="8.66k"/>
+      <property name="Name" value="8.66k"/>
+      <property name="MPN" value="RC0603FR-078K66L"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>fe189b6b-64ec-4549-923f-8fbea4930c54</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>511k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">511k</field>
+        <field name="Name">511k</field>
+        <field name="MPN">RC0603FR-07511KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="511k"/>
+      <property name="Name" value="511k"/>
+      <property name="MPN" value="RC0603FR-07511KL"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>b6ff7f99-ec80-439e-bef8-54e67924ed92</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>90.9k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">90.9k</field>
+        <field name="Name">90.9k</field>
+        <field name="MPN">RC0603FR-0790K9L</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="90.9k"/>
+      <property name="Name" value="90.9k"/>
+      <property name="MPN" value="RC0603FR-0790K9L"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>04fb9f64-a411-4583-a995-efb8be6a9d30</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R22">
+      <value>100k</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">100k</field>
+        <field name="MPN">RC0603FR-07100KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="100k"/>
+      <property name="MPN" value="RC0603FR-07100KL"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>974b0f20-b7ea-4f72-a5a9-3eabb6855f19</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R23">
+      <value>100k</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Name">100k</field>
+        <field name="MPN">RC0603FR-07100KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Name" value="100k"/>
+      <property name="MPN" value="RC0603FR-07100KL"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>5fbc2961-b82b-45c9-9c7b-a32f8718d583</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R40">
+      <value>4.7k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">4.7k</field>
+        <field name="MPN">RC0603FR-074K7L</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="4.7k"/>
+      <property name="MPN" value="RC0603FR-074K7L"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>e8cf945d-615f-4175-8984-963f75b30902</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R41">
+      <value>4.7k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">4.7k</field>
+        <field name="MPN">RC0603FR-074K7L</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="4.7k"/>
+      <property name="MPN" value="RC0603FR-074K7L"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>1bf8d0a4-6cc0-4318-a088-351fe377cf94</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R42">
+      <value>10k 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">10k</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="10k"/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>b45c12b1-fd5c-4289-91e3-c3dabd7352be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RT1">
+      <value>103AT-2 / 10k at 25C</value>
+      <description>Temperature dependent resistor, negative temperature coefficient</description>
+      <fields>
+        <field name="MPN">103AT-2</field>
+        <field name="Name">103AT-2 / bonded to cell</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Temperature dependent resistor, negative temperature coefficient</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="Thermistor_NTC" description="Temperature dependent resistor, negative temperature coefficient"/>
+      <property name="MPN" value="103AT-2"/>
+      <property name="Name" value="103AT-2 / bonded to cell"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="thermistor NTC resistor sensor RTD"/>
+      <property name="ki_fp_filters" value="R_* RV_*"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>35a0f33c-8def-497c-8f01-03eb11b5b3fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>BQ24074RGTR</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/bq24074.pdf</datasheet>
+      <fields>
+        <field name="MPN">BQ24074RGTR</field>
+        <field name="Name">BQ24074 / USB + LiPo power path</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/bq24074.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="BQ24074RGT" description=""/>
+      <property name="MPN" value="BQ24074RGTR"/>
+      <property name="Name" value="BQ24074 / USB + LiPo power path"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>6eb0817a-fd51-4c88-b898-c069362d6277</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="13"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="12"/>
+            <pin num="16"/>
+            <pin num="8"/>
+            <pin num="14"/>
+            <pin num="17"/>
+            <pin num="15"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>TPS63802DLAR</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:TI_DLA0010A_VSON_HR_2x3mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps63802.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS63802DLAR</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:TI_DLA0010A_VSON_HR_2x3mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps63802.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="TPS63802" description=""/>
+      <property name="MPN" value="TPS63802DLAR"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>f9b1566c-bb4d-45bf-ab48-972abd9ed587</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="10"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="9"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>MAX17048G+T10</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm</footprint>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf</datasheet>
+      <fields>
+        <field name="MPN">MAX17048G+T10</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="MAX17048" description=""/>
+      <property name="MPN" value="MAX17048G+T10"/>
+      <property name="Sheetname" value="Power / battery monitor"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <sheetpath names="/Power / battery monitor/" tstamps="/e06bd53e-4024-47c2-822f-235cad49ad5a/"/>
+      <tstamps>5e791da7-45d8-4319-8a37-1bc9600d7cd3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="6"/>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C30">
+      <value>1uF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">1uF</field>
+        <field name="MPN">GRM219R71E105KA88D</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="1uF"/>
+      <property name="MPN" value="GRM219R71E105KA88D"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/"/>
+      <tstamps>0647849f-ba8b-413c-a9e6-d72ed498b9e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C31">
+      <value>100nF 25V X7R</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Name">100nF</field>
+        <field name="MPN">CC0603KRX7R8BB104</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="C" description="Unpolarized capacitor"/>
+      <property name="Name" value="100nF"/>
+      <property name="MPN" value="CC0603KRX7R8BB104"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/"/>
+      <tstamps>c7842943-8325-4576-88b2-bea5129418d3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB1">
+      <value>BLM18PG600SN1D / 60R@100MHz</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:L_0603_1608Metric</footprint>
+      <description>Ferrite bead</description>
+      <fields>
+        <field name="MPN">BLM18PG600SN1D</field>
+        <field name="Name">60R @ 100MHz</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:L_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite bead</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="FerriteBead" description="Ferrite bead"/>
+      <property name="MPN" value="BLM18PG600SN1D"/>
+      <property name="Name" value="60R @ 100MHz"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="L ferrite bead inductor filter"/>
+      <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/"/>
+      <tstamps>bf711179-9074-49aa-b714-fc39e3e2b17a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>33R 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">33R</field>
+        <field name="MPN">RC0603FR-0733RL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="33R"/>
+      <property name="MPN" value="RC0603FR-0733RL"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/"/>
+      <tstamps>cdc9afee-62cc-418f-a8cf-a1407f0527d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>33R 1%</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Nominal">33R</field>
+        <field name="MPN">RC0603FR-0733RL</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="R" description="Resistor"/>
+      <property name="Nominal" value="33R"/>
+      <property name="MPN" value="RC0603FR-0733RL"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/"/>
+      <tstamps>f711aea8-02e9-4103-bd17-40cebb5717fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>SAM-M10Q-00B</value>
+      <footprint>SAR_SAMM10Q_BuckBoost:ublox_SAM-M8Q</footprint>
+      <datasheet>https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</datasheet>
+      <fields>
+        <field name="MPN">SAM-M10Q-00B</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:ublox_SAM-M8Q</field>
+        <field name="Datasheet">https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SAR_SAMM10Q_BuckBoost" part="SAM_M10Q" description=""/>
+      <property name="MPN" value="SAM-M10Q-00B"/>
+      <property name="Sheetname" value="GNSS / SAM-M10Q"/>
+      <property name="Sheetfile" value="GNSS.kicad_sch"/>
+      <sheetpath names="/GNSS / SAM-M10Q/" tstamps="/b6d1ddae-8f87-4174-9100-d20b29fe9eaf/"/>
+      <tstamps>8db2af5e-6cfd-4eb2-9d62-d0a5b335115c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="17"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="20"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="12"/>
+            <pin num="18"/>
+            <pin num="19"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="BAT_JST_PH3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BAT_JST_PH3</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT+" type="passive"/>
+        <pin num="2" name="BAT-" type="passive"/>
+        <pin num="3" name="NTC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="BQ24074RGT">
+      <docs>https://www.ti.com/lit/ds/symlink/bq24074.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BQ24074RGT</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/bq24074.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="TS" type="input"/>
+        <pin num="2" name="BAT" type="power_out"/>
+        <pin num="3" name="BAT" type="passive"/>
+        <pin num="4" name="CE_N" type="input"/>
+        <pin num="5" name="EN2" type="input"/>
+        <pin num="6" name="EN1" type="input"/>
+        <pin num="7" name="PGOOD_N" type="open_collector"/>
+        <pin num="8" name="VSS" type="power_in"/>
+        <pin num="9" name="CHG_N" type="open_collector"/>
+        <pin num="10" name="OUT" type="power_out"/>
+        <pin num="11" name="OUT" type="passive"/>
+        <pin num="12" name="ILIM" type="passive"/>
+        <pin num="13" name="IN" type="power_in"/>
+        <pin num="14" name="TMR" type="input"/>
+        <pin num="15" name="ITERM" type="input"/>
+        <pin num="16" name="ISET" type="passive"/>
+        <pin num="17" name="EP/GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="Battery_Cell">
+      <description>Single-cell battery</description>
+      <fields>
+        <field name="Reference">BT</field>
+        <field name="Value">Battery_Cell</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Single-cell battery</field>
+        <field name="Sim.Device">V</field>
+        <field name="Sim.Type">DC</field>
+        <field name="Sim.Pins">1=+ 2=-</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="ESP32_S3_Logger">
+      <docs>https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32_S3_Logger</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:ESP32-S3-WROOM-1U</field>
+        <field name="Datasheet">https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="3V3" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="BQ_EN1/GPIO4" type="bidirectional"/>
+        <pin num="5" name="SDA/GPIO5" type="bidirectional"/>
+        <pin num="6" name="SCL/GPIO6" type="bidirectional"/>
+        <pin num="7" name="SCK/GPIO7" type="bidirectional"/>
+        <pin num="8" name="BQ_EN2/GPIO15" type="bidirectional"/>
+        <pin num="9" name="IO16" type="bidirectional"/>
+        <pin num="10" name="IO17" type="bidirectional"/>
+        <pin num="11" name="IO18" type="bidirectional"/>
+        <pin num="12" name="MISO/GPIO8" type="bidirectional"/>
+        <pin num="13" name="USB_D-/GPIO19" type="bidirectional"/>
+        <pin num="14" name="USB_D+/GPIO20" type="bidirectional"/>
+        <pin num="15" name="IO3" type="bidirectional"/>
+        <pin num="16" name="IO46" type="bidirectional"/>
+        <pin num="17" name="MOSI/GPIO9" type="bidirectional"/>
+        <pin num="18" name="IO10" type="bidirectional"/>
+        <pin num="19" name="IO11" type="bidirectional"/>
+        <pin num="20" name="IO12" type="bidirectional"/>
+        <pin num="21" name="IO13" type="bidirectional"/>
+        <pin num="22" name="IO14" type="bidirectional"/>
+        <pin num="23" name="IO21" type="bidirectional"/>
+        <pin num="24" name="IO47" type="bidirectional"/>
+        <pin num="25" name="IO48" type="bidirectional"/>
+        <pin num="26" name="IO45" type="bidirectional"/>
+        <pin num="27" name="BOOT/GPIO0" type="bidirectional"/>
+        <pin num="28" name="IO35" type="bidirectional"/>
+        <pin num="29" name="IO36" type="bidirectional"/>
+        <pin num="30" name="IO37" type="bidirectional"/>
+        <pin num="31" name="IO38" type="bidirectional"/>
+        <pin num="32" name="IO39" type="bidirectional"/>
+        <pin num="33" name="IO40" type="bidirectional"/>
+        <pin num="34" name="IO41" type="bidirectional"/>
+        <pin num="35" name="IO42" type="bidirectional"/>
+        <pin num="36" name="RX/GPIO44" type="bidirectional"/>
+        <pin num="37" name="TX/GPIO43" type="bidirectional"/>
+        <pin num="38" name="BAT_ALERT/GPIO2" type="bidirectional"/>
+        <pin num="39" name="CS/GPIO1" type="bidirectional"/>
+        <pin num="40" name="GND" type="passive"/>
+        <pin num="41" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="FerriteBead">
+      <description>Ferrite bead</description>
+      <footprints>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>*Ferrite*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite bead</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="Jumper_2_Open">
+      <description>Jumper, 2-pole, open</description>
+      <footprints>
+        <fp>Jumper*</fp>
+        <fp>TestPoint*2Pads*</fp>
+        <fp>TestPoint*Bridge*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">Jumper_2_Open</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Jumper, 2-pole, open</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="MAX17048">
+      <docs>https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX17048</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CTG" type="passive"/>
+        <pin num="2" name="CELL" type="passive"/>
+        <pin num="3" name="VDD_/_SENSE" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="ALRT_N" type="open_collector"/>
+        <pin num="6" name="QSTRT" type="input"/>
+        <pin num="7" name="SCL" type="input"/>
+        <pin num="8" name="SDA" type="bidirectional"/>
+        <pin num="9" name="EP_/_GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="MicroSD_Logger">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MicroSD_Logger</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:microSD_HC_Hirose_DM3AT-SF-PEJM5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DAT2" type="bidirectional"/>
+        <pin num="2" name="CS" type="input"/>
+        <pin num="3" name="MOSI" type="input"/>
+        <pin num="4" name="VDD" type="power_in"/>
+        <pin num="5" name="SCK" type="input"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="MISO" type="output"/>
+        <pin num="8" name="DAT1" type="bidirectional"/>
+        <pin num="9" name="DET_B" type="passive"/>
+        <pin num="10" name="DET_A" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="SAM_M10Q">
+      <docs>https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SAM_M10Q</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:ublox_SAM-M8Q</field>
+        <field name="Datasheet">https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="V_IO" type="power_in"/>
+        <pin num="3" name="V_BCKP" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="TIMEPULSE" type="output"/>
+        <pin num="8" name="SAFEBOOT_N" type="input"/>
+        <pin num="9" name="SDA" type="bidirectional"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="GND" type="power_in"/>
+        <pin num="12" name="SCL" type="input"/>
+        <pin num="13" name="TXD" type="output"/>
+        <pin num="14" name="RXD" type="input"/>
+        <pin num="15" name="GND" type="power_in"/>
+        <pin num="16" name="GND" type="power_in"/>
+        <pin num="17" name="VCC" type="power_in"/>
+        <pin num="18" name="RESET_N" type="input"/>
+        <pin num="19" name="EXTINT" type="input"/>
+        <pin num="20" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="TPD2EUSB30A_DRT">
+      <docs>https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPD2EUSB30A_DRТ</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:Texas_DRT-3</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="D+" type="passive"/>
+        <pin num="2" name="D-" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="TPS63802">
+      <docs>https://www.ti.com/lit/ds/symlink/tps63802.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS63802</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:TI_DLA0010A_VSON_HR_2x3mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps63802.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="EN" type="input"/>
+        <pin num="2" name="MODE" type="input"/>
+        <pin num="3" name="AGND" type="power_in"/>
+        <pin num="4" name="FB" type="input"/>
+        <pin num="5" name="PG" type="open_collector"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+        <pin num="7" name="L2" type="passive"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="L1" type="passive"/>
+        <pin num="10" name="VIN" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="Thermistor_NTC">
+      <description>Temperature dependent resistor, negative temperature coefficient</description>
+      <footprints>
+        <fp>R_*</fp>
+        <fp>RV_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TH</field>
+        <field name="Value">Thermistor_NTC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Temperature dependent resistor, negative temperature coefficient</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SAR_SAMM10Q_BuckBoost" part="USB_C_GCT_16P">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USB_C_GCT_16P</field>
+        <field name="Footprint">SAR_SAMM10Q_BuckBoost:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="bidirectional"/>
+        <pin num="A6" name="D+_A" type="bidirectional"/>
+        <pin num="A7" name="D-_A" type="bidirectional"/>
+        <pin num="A8" name="SBU1" type="bidirectional"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="bidirectional"/>
+        <pin num="B6" name="D+_B" type="bidirectional"/>
+        <pin num="B7" name="D-_B" type="bidirectional"/>
+        <pin num="B8" name="SBU2" type="bidirectional"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="SAR_SAMM10Q_BuckBoost">
+      <uri>${KIPRJMOD}/libraries/SAR_SAMM10Q_BuckBoost.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="J3" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="R101" pin="1" pintype="passive"/>
+      <node ref="R102" pin="1" pintype="passive"/>
+      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="R105" pin="2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+      <node ref="R42" pin="1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="3V3_2" pintype="power_in"/>
+      <node ref="U4" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
+    </net>
+    <net code="2" name="/CC1" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/CC2" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/ESP_BOOT" class="Default">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="27" pinfunction="BOOT/GPIO0_27" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="/ESP_EN" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="EN_3" pintype="input"/>
+    </net>
+    <net code="6" name="/GNSS / SAM-M10Q/GNSS_TO_MCU_PIN" class="Default">
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="U5" pin="13" pinfunction="TXD_13" pintype="output"/>
+    </net>
+    <net code="7" name="/GNSS / SAM-M10Q/MCU_TO_GNSS_PIN" class="Default">
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="U5" pin="14" pinfunction="RXD_14" pintype="input"/>
+    </net>
+    <net code="8" name="/Power / battery monitor/ILIM" class="Default">
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="ILIM_12" pintype="passive"/>
+    </net>
+    <net code="9" name="/Power / battery monitor/ISET" class="Default">
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U3" pin="16" pinfunction="ISET_16" pintype="passive"/>
+    </net>
+    <net code="10" name="/Power / battery monitor/REG_FB" class="Default">
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="FB_4" pintype="input"/>
+    </net>
+    <net code="11" name="/Power / battery monitor/SW_L1" class="Default">
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="L1_9" pintype="passive"/>
+    </net>
+    <net code="12" name="/Power / battery monitor/SW_L2" class="Default">
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="L2_7" pintype="passive"/>
+    </net>
+    <net code="13" name="/SD_DAT1" class="Default">
+      <node ref="J3" pin="8" pinfunction="DAT1_8" pintype="bidirectional"/>
+      <node ref="R104" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="/SD_DAT2" class="Default">
+      <node ref="J3" pin="1" pinfunction="DAT2_1" pintype="bidirectional"/>
+      <node ref="R105" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="/USB_D+" class="Default">
+      <node ref="J1" pin="A6" pinfunction="D+_A_A6" pintype="bidirectional"/>
+      <node ref="J1" pin="B6" pinfunction="D+_B_B6" pintype="bidirectional"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="D+_1" pintype="passive"/>
+    </net>
+    <net code="16" name="/USB_D-" class="Default">
+      <node ref="J1" pin="A7" pinfunction="D-_A_A7" pintype="bidirectional"/>
+      <node ref="J1" pin="B7" pinfunction="D-_B_B7" pintype="bidirectional"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="D-_2" pintype="passive"/>
+    </net>
+    <net code="17" name="/USB_DM" class="Default">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="USB_D-/GPIO19_13" pintype="bidirectional"/>
+    </net>
+    <net code="18" name="/USB_DP" class="Default">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="USB_D+/GPIO20_14" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="BAT_ALERT_N" class="Default">
+      <node ref="R42" pin="2" pintype="passive"/>
+      <node ref="U1" pin="38" pinfunction="BAT_ALERT/GPIO2_38" pintype="bidirectional"/>
+      <node ref="U6" pin="5" pinfunction="ALRT_N_5" pintype="open_collector"/>
+    </net>
+    <net code="20" name="BAT_NTC" class="Default">
+      <node ref="J2" pin="3" pinfunction="NTC_3" pintype="passive"/>
+      <node ref="RT1" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="TS_1" pintype="input"/>
+    </net>
+    <net code="21" name="BQ_EN1" class="Default">
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="BQ_EN1/GPIO4_4" pintype="bidirectional"/>
+      <node ref="U3" pin="6" pinfunction="EN1_6" pintype="input"/>
+    </net>
+    <net code="22" name="BQ_EN2" class="Default">
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="BQ_EN2/GPIO15_8" pintype="bidirectional"/>
+      <node ref="U3" pin="5" pinfunction="EN2_5" pintype="input"/>
+    </net>
+    <net code="23" name="CHARGE_DISABLE" class="Default">
+      <node ref="JP2" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="CE_N_4" pintype="input"/>
+    </net>
+    <net code="24" name="GND" class="Default">
+      <node ref="BT1" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="C31" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="BAT-_2" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="GND_6" pintype="power_in"/>
+      <node ref="J3" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="JP2" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="RT1" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U1" pin="40" pinfunction="GND_40" pintype="passive"/>
+      <node ref="U1" pin="41" pinfunction="GND_41" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="U3" pin="17" pinfunction="EP/GND_17" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="VSS_8" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="MODE_2" pintype="input"/>
+      <node ref="U4" pin="3" pinfunction="AGND_3" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U5" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U5" pin="11" pinfunction="GND_11" pintype="power_in"/>
+      <node ref="U5" pin="15" pinfunction="GND_15" pintype="power_in"/>
+      <node ref="U5" pin="16" pinfunction="GND_16" pintype="power_in"/>
+      <node ref="U5" pin="20" pinfunction="GND_20" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U5" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U5" pin="6" pinfunction="GND_6" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="CTG_1" pintype="passive"/>
+      <node ref="U6" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U6" pin="6" pinfunction="QSTRT_6" pintype="input"/>
+      <node ref="U6" pin="9" pinfunction="EP_/_GND_9" pintype="passive"/>
+    </net>
+    <net code="25" name="GNSS_3V3" class="Default">
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="U5" pin="17" pinfunction="VCC_17" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="V_IO_2" pintype="power_in"/>
+    </net>
+    <net code="26" name="GNSS_TO_MCU" class="Default">
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="U1" pin="36" pinfunction="RX/GPIO44_36" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="I2C_SCL" class="Default">
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="SCL/GPIO6_6" pintype="bidirectional"/>
+      <node ref="U6" pin="7" pinfunction="SCL_7" pintype="input"/>
+    </net>
+    <net code="28" name="I2C_SDA" class="Default">
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="SDA/GPIO5_5" pintype="bidirectional"/>
+      <node ref="U6" pin="8" pinfunction="SDA_8" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="MCU_TO_GNSS" class="Default">
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="U1" pin="37" pinfunction="TX/GPIO43_37" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="REG_EN" class="Default">
+      <node ref="JP1" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="EN_1" pintype="input"/>
+    </net>
+    <net code="31" name="SD_CS" class="Default">
+      <node ref="J3" pin="2" pinfunction="CS_2" pintype="input"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="U1" pin="39" pinfunction="CS/GPIO1_39" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="SD_MISO" class="Default">
+      <node ref="J3" pin="7" pinfunction="MISO_7" pintype="output"/>
+      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="MISO/GPIO8_12" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="SD_MOSI" class="Default">
+      <node ref="J3" pin="3" pinfunction="MOSI_3" pintype="input"/>
+      <node ref="R101" pin="2" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="MOSI/GPIO9_17" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="SD_SCK" class="Default">
+      <node ref="J3" pin="5" pinfunction="SCK_5" pintype="input"/>
+      <node ref="U1" pin="7" pinfunction="SCK/GPIO7_7" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="USB_5V" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="13" pinfunction="IN_13" pintype="power_in"/>
+    </net>
+    <net code="36" name="VBAT" class="Default">
+      <node ref="BT1" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="BAT+_1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="BAT_2" pintype="power_out"/>
+      <node ref="U3" pin="3" pinfunction="BAT_3" pintype="passive"/>
+      <node ref="U6" pin="2" pinfunction="CELL_2" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="VDD_/_SENSE_3" pintype="power_in"/>
+    </net>
+    <net code="37" name="VSYS" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="OUT_10" pintype="power_out"/>
+      <node ref="U3" pin="11" pinfunction="OUT_11" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="VIN_10" pintype="power_in"/>
+    </net>
+    <net code="38" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(J3-DET_A-Pad10)" class="Default">
+      <node ref="J3" pin="10" pinfunction="DET_A_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(J3-DET_B-Pad9)" class="Default">
+      <node ref="J3" pin="9" pinfunction="DET_B_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1-IO3-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="IO3_15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U1-IO10-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="IO10_18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U1-IO11-Pad19)" class="Default">
+      <node ref="U1" pin="19" pinfunction="IO11_19" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U1-IO12-Pad20)" class="Default">
+      <node ref="U1" pin="20" pinfunction="IO12_20" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U1-IO13-Pad21)" class="Default">
+      <node ref="U1" pin="21" pinfunction="IO13_21" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U1-IO14-Pad22)" class="Default">
+      <node ref="U1" pin="22" pinfunction="IO14_22" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U1-IO16-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="IO16_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U1-IO17-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="IO17_10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U1-IO18-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="IO18_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U1-IO21-Pad23)" class="Default">
+      <node ref="U1" pin="23" pinfunction="IO21_23" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U1-IO35-Pad28)" class="Default">
+      <node ref="U1" pin="28" pinfunction="IO35_28" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U1-IO36-Pad29)" class="Default">
+      <node ref="U1" pin="29" pinfunction="IO36_29" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U1-IO37-Pad30)" class="Default">
+      <node ref="U1" pin="30" pinfunction="IO37_30" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U1-IO38-Pad31)" class="Default">
+      <node ref="U1" pin="31" pinfunction="IO38_31" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U1-IO39-Pad32)" class="Default">
+      <node ref="U1" pin="32" pinfunction="IO39_32" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U1-IO40-Pad33)" class="Default">
+      <node ref="U1" pin="33" pinfunction="IO40_33" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U1-IO41-Pad34)" class="Default">
+      <node ref="U1" pin="34" pinfunction="IO41_34" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U1-IO42-Pad35)" class="Default">
+      <node ref="U1" pin="35" pinfunction="IO42_35" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U1-IO45-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="IO45_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U1-IO46-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="IO46_16" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U1-IO47-Pad24)" class="Default">
+      <node ref="U1" pin="24" pinfunction="IO47_24" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U1-IO48-Pad25)" class="Default">
+      <node ref="U1" pin="25" pinfunction="IO48_25" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U3-CHG_N-Pad9)" class="Default">
+      <node ref="U3" pin="9" pinfunction="CHG_N_9" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U3-ITERM-Pad15)" class="Default">
+      <node ref="U3" pin="15" pinfunction="ITERM_15" pintype="input+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U3-PGOOD_N-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="PGOOD_N_7" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U3-TMR-Pad14)" class="Default">
+      <node ref="U3" pin="14" pinfunction="TMR_14" pintype="input+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U4-PG-Pad5)" class="Default">
+      <node ref="U4" pin="5" pinfunction="PG_5" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U5-EXTINT-Pad19)" class="Default">
+      <node ref="U5" pin="19" pinfunction="EXTINT_19" pintype="input+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U5-RESET_N-Pad18)" class="Default">
+      <node ref="U5" pin="18" pinfunction="RESET_N_18" pintype="input+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U5-SAFEBOOT_N-Pad8)" class="Default">
+      <node ref="U5" pin="8" pinfunction="SAFEBOOT_N_8" pintype="input+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U5-SCL-Pad12)" class="Default">
+      <node ref="U5" pin="12" pinfunction="SCL_12" pintype="input+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U5-SDA-Pad9)" class="Default">
+      <node ref="U5" pin="9" pinfunction="SDA_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U5-TIMEPULSE-Pad7)" class="Default">
+      <node ref="U5" pin="7" pinfunction="TIMEPULSE_7" pintype="output+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U5-V_BCKP-Pad3)" class="Default">
+      <node ref="U5" pin="3" pinfunction="V_BCKP_3" pintype="power_in+no_connect"/>
+    </net>
+  </nets>
+</export>
